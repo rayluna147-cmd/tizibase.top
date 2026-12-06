@@ -12,7 +12,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const SITE_URL = (process.env.SITE_URL || 'https://tizibase.top').replace(/\/$/, '');
-const INDEXNOW_KEY = process.env.INDEXNOW_KEY || '';
+
+function discoverLocalKey() {
+  const pubDir = path.resolve(process.cwd(), 'public');
+  if (!fs.existsSync(pubDir)) return '';
+  const match = fs.readdirSync(pubDir).find((f) => /^[a-f0-9]{32}\.txt$/i.test(f));
+  return match ? match.replace(/\.txt$/i, '') : '';
+}
+
+const INDEXNOW_KEY = process.env.INDEXNOW_KEY || discoverLocalKey();
 const DRY_RUN = process.argv.includes('--dry-run') || !INDEXNOW_KEY;
 
 function collectSitemapUrls(distDir) {
