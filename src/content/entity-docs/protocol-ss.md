@@ -132,7 +132,7 @@ Shadowsocks-2022 引入了五项极具工程含金量的核心升级：
 
 ## 六、为什么 Shadowsocks 依然是 IEPL/IPLC 专线与中转架构的黄金传输协议
 
-不少刚接触现代代理协议的用户常会产生一个疑问：既然如今已经有了伪装成真实 HTTPS 网站的 [VLESS Reality](/protocol/vless/)、[Trojan](/protocol/trojan/) 以及基于 QUIC 的 [Hysteria2](/protocol/hysteria2/)，为什么市面上绝大多数顶级 [IEPL](/routes/iepl/)、[IPLC](/routes/iplc/) 专线机场和企业跨境内网转发，依然坚定地把 **Shadowsocks（AEAD / SS-2022）** 作为默认首选协议？
+不少刚接触现代代理协议的用户常会产生一个疑问：既然如今已经有了伪装成真实 HTTPS 网站的 [VLESS Reality](/protocol/v2ray/)、[Trojan](/protocol/trojan/) 以及基于 QUIC 的 [Hysteria2](/protocol/sing-box/)，为什么市面上绝大多数顶级 [IEPL](/routes/iepl/)、[IPLC](/routes/iplc/) 专线机场和企业跨境内网转发，依然坚定地把 **Shadowsocks（AEAD / SS-2022）** 作为默认首选协议？
 
 答案不在于“习惯”，而在于**底层网络传输效率、避免 TLS 套娃以及终端算力消耗**三大硬核工程指标。
 
@@ -395,7 +395,7 @@ net.ipv4.ip_local_port_range = 10240 65535
    - **解法**：同时核查中转面板的“TCP+UDP 双协议转发”开关、落地机防火墙（`ufw allow 24433/tcp` 与 `ufw allow 24433/udp`）以及客户端配置。
 4. **公网直连 SS 节点初期极快，运行数小时后突然完全断流（IP 能 Ping 通但端口不通）**：
    - **根因**：在无专线保护的公网直连环境下，裸奔的 SS/SS-2022 全加密流量触发了边界 DPI 的随机流量识别与端口阻断。
-   - **解法**：不要再反复更换 SS 端口做无用功，公网直连场景请直接切换至 [VLESS Reality](/protocol/vless/) 或 [Trojan](/protocol/trojan/)，或为该节点套上一层合规国内入口中转/专线。
+   - **解法**：不要再反复更换 SS 端口做无用功，公网直连场景请直接切换至 [VLESS Reality](/protocol/v2ray/) 或 [Trojan](/protocol/trojan/)，或为该节点套上一层合规国内入口中转/专线。
 5. **老旧客户端导入订阅后无法识别 SS-2022 节点**：
    - **根因**：已归档停更的旧版原版 [Clash](/clients/clash/)、已停服的 [Clash for Windows](/clients/clash-for-windows/) 或多年未升级的旧版 Shadowsocks-Windows 不支持 SIP022 规范。
    - **解法**：升级至支持 SS-2022 的现代活跃客户端，如 [Clash Verge Rev](/clients/clash-verge/)（Mihomo 内核）、[v2rayN](/clients/v2rayn/)、[v2rayNG](/clients/v2rayng/)、[Shadowrocket](/clients/shadowrocket/) 或原生 sing-box 客户端。

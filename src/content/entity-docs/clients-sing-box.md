@@ -52,7 +52,7 @@ sing-box 从零开始用极度现代化的 Go 工程架构重写了所有主流�
 
 与 [Mihomo（原 Clash.Meta）](/clients/clash-meta/) 主要聚焦于客户端与家庭软路由不同，sing-box 从诞生第一天起就定位为**客户端与服务端对等的全栈网络平台**。对于拥有海外 VPS 自建需求的技术团队与个人开发者而言，这一特性带来了极高的运维精简度：
 
-1. **单进程同时监听 TCP 443 与 UDP 443 无端口冲突**：在一台海外服务器上，只需运行一个 `sing-box` 守护进程，即可同时开启监听 **TCP 443 端口的 [VLESS Reality](/protocols/vless/) 入站**（应对移动/电信严苛 UDP 限速环境）以及监听 **UDP 443 端口的 [Hysteria2](/protocols/hysteria2/) 或 [TUIC](/protocols/tuic/) 入站**（应对晚高峰高丢包直连弱网）。由于 TCP 与 UDP 属于传输层相互独立的端口空间，两者可和平共享最不易被企业防火墙拦截的标准 443 端口，且复用同一套日志、统计与路由分流体系。
+1. **单进程同时监听 TCP 443 与 UDP 443 无端口冲突**：在一台海外服务器上，只需运行一个 `sing-box` 守护进程，即可同时开启监听 **TCP 443 端口的 [VLESS Reality](/protocol/v2ray/) 入站**（应对移动/电信严苛 UDP 限速环境）以及监听 **UDP 443 端口的 [Hysteria2](/protocol/sing-box/) 或 [TUIC](/protocol/sing-box/) 入站**（应对晚高峰高丢包直连弱网）。由于 TCP 与 UDP 属于传输层相互独立的端口空间，两者可和平共享最不易被企业防火墙拦截的标准 443 端口，且复用同一套日志、统计与路由分流体系。
 2. **极简的内嵌自动化证书签发（ACME）**：部署 Trojan、Hysteria2 或 TUIC 服务端时，传统方案往往需要额外安装 Certbot 或 acme.sh 并配置定时续签脚本；而 sing-box 内置了原生 ACME 模块，只需在服务端 `inbounds.tls.acme` 中填写域名与邮箱，内核便会自动完成 Let's Encrypt 证书申请、热重载与到期自动续签，实现真正的“单文件零外部依赖部署”。
 3. **跨端协议实现零偏差**：当服务端与客户端均采用同源 SagerNet 代码库实现（例如服务端跑 Linux `sing-box`，手机端跑官方 SFI/SFA 或桌面端跑内置 sing-box 的 [v2rayN](/clients/v2rayn/)）时，彻底消除了不同厂商对同一协议规范理解偏差导致的握手失败或性能退化问题。
 
@@ -343,19 +343,19 @@ sing-box 之所以迅速成为新一代商业机场与自建玩家的核心底�
 
 ### 10.1 VLESS + XTLS-Vision + Reality（最稳健的 TCP 伪装主力）
 
-- **技术特性**：[VLESS Reality](/protocols/vless/) 无需自备域名与申请 TLS 证书，直接借用海外大型真实站点（如微软、苹果等支持 TLS 1.3 + X25519 + H2 的高质量目标）的真实证书链完成握手伪装，配合 `xtls-rprx-vision` 流控消除内层 TLS 嵌套特征。
+- **技术特性**：[VLESS Reality](/protocol/v2ray/) 无需自备域名与申请 TLS 证书，直接借用海外大型真实站点（如微软、苹果等支持 TLS 1.3 + X25519 + H2 的高质量目标）的真实证书链完成握手伪装，配合 `xtls-rprx-vision` 流控消除内层 TLS 嵌套特征。
 - **sing-box 关键参数**：务必显式开启 `utls.enabled: true` 并配置主流浏览器指纹（如 `chrome` 或 `firefox`），切勿留空暴露 Go 语言标准库 `crypto/tls` 的默认指纹特征；同时确保 `server_name` 与服务端配置的 `dest` 目标域严格一致。
 - **运营商适配**：基于标准 TCP 443 端口，**几乎完全免疫移动/电信部分地区对高并发 UDP 的限速 QoS**，在电信 CN2 GIA、联通 9929/4837、移动 CMI 以及 5G 蜂窝网络下均具备最高的全天候稳定性。
 
 ### 10.2 Hysteria2（弱网与高丢包直连线路的吞吐怪兽）
 
-- **技术特性**：[Hysteria2](/protocols/hysteria2/) 构建在修改版 QUIC（UDP）之上，采用激进的 **Brutal 拥塞控制算法**——它不像传统 TCP BBR 那样一遇到丢包就大幅退避降速，而是严格按照用户声明的带宽目标持续按速率发包并辅以前向纠错与快速重传，在丢包率高达 10%–20% 的跨洋劣质直连线路上依然能拉满带宽。
+- **技术特性**：[Hysteria2](/protocol/sing-box/) 构建在修改版 QUIC（UDP）之上，采用激进的 **Brutal 拥塞控制算法**——它不像传统 TCP BBR 那样一遇到丢包就大幅退避降速，而是严格按照用户声明的带宽目标持续按速率发包并辅以前向纠错与快速重传，在丢包率高达 10%–20% 的跨洋劣质直连线路上依然能拉满带宽。
 - **sing-box 关键参数**：`up_mbps` 与 `down_mbps` 必须**如实填写你的本地物理宽带实际上下行速率**（或略低于实际带宽的 80%）。许多新手误以为把 `down_mbps` 填成 `1000` 就能跑得更快，结果反而超出本地光猫或运营商带宽上限引发灾难性排队拥塞与剧烈丢包，导致速度不升反降！若两端均不填写带宽值，sing-box 会自动回退为标准 BBR 拥塞控制模式。
 - **运营商适配**：在联通宽带与未限速的电信宽带上表现极其惊艳；但如果在部分省份的**中国移动家宽或晚高峰严苛 UDP QoS 地区**发现连接几分钟后速率骤降至 1Mbps 以下，说明遭遇了运营商级 UDP 限速，应果断切回 VLESS Reality 或开启端口跳跃（Port Hopping）缓解。
 
 ### 10.3 TUIC v5（极低延迟的纯 QUIC 现代协议）
 
-- **技术特性**：[TUIC](/protocols/tuic/) 原生基于标准 QUIC 多路复用设计，支持 **0-RTT 握手**、BBR 拥塞控制以及高效的原生 UDP 转发（`udp_relay_mode: "native"`，避免 UDP over QUIC Stream 带来的队头阻塞），在游戏联机、实时音视频通话与高并发网页加载场景下首包延迟极低。
+- **技术特性**：[TUIC](/protocol/sing-box/) 原生基于标准 QUIC 多路复用设计，支持 **0-RTT 握手**、BBR 拥塞控制以及高效的原生 UDP 转发（`udp_relay_mode: "native"`，避免 UDP over QUIC Stream 带来的队头阻塞），在游戏联机、实时音视频通话与高并发网页加载场景下首包延迟极低。
 - **sing-box 关键参数**：建议日常将 `congestion_control` 设为 `bbr`，`udp_relay_mode` 优先选 `native`（若在极少数丢包严重的链路下发现 UDP 语音丢帧，可尝试切为 `quic` 模式换取可靠重传）；出于抗重放安全考量，`zero_rtt_handshake` 默认保持 `false`，仅在追求极致延迟的非敏感流媒体场景按需开启。
 
 ### 10.4 链式出站（`detour` 字段）与洁净落地精细化编排
@@ -363,7 +363,7 @@ sing-box 之所以迅速成为新一代商业机场与自建玩家的核心底�
 在 sing-box 的统一出站模型中，**几乎每一个出站对象都原生支持一个名为 `detour` 的字段**。它的语义极其简洁却威力无穷：声明当前出站节点不直接经由本地物理网卡拨号，而是将自己的加密连接整体塞入另一个指定 `tag` 的前置代理出站中进行二级转发。
 
 这一设计让“高速中转入口 + 独享洁净落地”的链式架构配置变得前所未有的清晰：
-- **核心应用场景**：当你使用支持国内 [BGP](/routes/bgp/) 或 [CN2 GIA](/routes/cn2-gia/) 的高速机场节点作为前置通道（`tag: "airport_hk_transit"`），又拥有一台海外静态住宅 ISP IP 或原生解锁 IP（Native IP）的独享小鸡（`tag: "clean_us_landing"`，用于稳定访问 OpenAI API、Claude、海外金融机构或流媒体解锁）时，只需在 `clean_us_landing` 的 JSON 定义中加上一行 `"detour": "airport_hk_transit"`，并在 `route.rules` 中把 `geosite-openai` 指向 `clean_us_landing` 即可。
+- **核心应用场景**：当你使用支持国内 [BGP](/routes/bgp/) 或 [CN2 GIA](/routes/direct/) 的高速机场节点作为前置通道（`tag: "airport_hk_transit"`），又拥有一台海外静态住宅 ISP IP 或原生解锁 IP（Native IP）的独享小鸡（`tag: "clean_us_landing"`，用于稳定访问 OpenAI API、Claude、海外金融机构或流媒体解锁）时，只需在 `clean_us_landing` 的 JSON 定义中加上一行 `"detour": "airport_hk_transit"`，并在 `route.rules` 中把 `geosite-openai` 指向 `clean_us_landing` 即可。
 - **ShadowTLS v3 + Shadowsocks-2022 经典嵌套**：sing-box 也是原生支持 ShadowTLS v3 伪装的标杆核心。通过将 `shadowsocks`（采用高效抗重放的 `2022-blake3-aes-128-gcm` 加密）出站的 `detour` 指向一个 `shadowtls` 出站，即可让轻量级的 SS-2022 流量完整披上真实第三方大型网站（TLS 1.3）的外壳，兼顾极低加解密 CPU 消耗与极强抗主动探测能力。
 - **防配置循环检查**：编排多级 `detour` 时必须保证出站依赖图是有向无环图（DAG），绝不能让 A 的 `detour` 指向 B、同时 B 的 `detour` 又指向 A；且前置与落地节点均建议使用带完整加密的协议，确保中转商仅能看到外层密文而无权窥探落地明文业务。
 

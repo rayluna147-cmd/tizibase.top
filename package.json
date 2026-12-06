@@ -11,6 +11,7 @@
     "astro": "astro",
     "check": "astro check",
     "audit:all": "node scripts/audit/audit-site.mjs",
+    "audit:links": "node scripts/audit/check-links.mjs",
     "indexnow": "node scripts/indexnow/submit-indexnow.mjs"
   },
   "dependencies": {

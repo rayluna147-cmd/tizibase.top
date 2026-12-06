@@ -6,7 +6,7 @@ readingTime: "约 22 分钟"
 
 ## 七、Quantumult X 的工程定位与核心架构总览
 
-在 [iOS 与 iPadOS 代理客户端](/platforms/ios/) 生态中，**Quantumult X（中文社区常简称“圈 X”）** 一直占据着极具辨识度的专业席位。如果说 [Shadowrocket（小火箭）](/clients/shadowrocket/) 代表的是“极致轻快、全协议开箱即用”的实用主义哲学，那么 Quantumult X 代表的则是**“高度可编程、精细化流量编排与可观测性”**的工程主义路线。
+在 [iOS 与 iPadOS 代理客户端](/platform/ios/) 生态中，**Quantumult X（中文社区常简称“圈 X”）** 一直占据着极具辨识度的专业席位。如果说 [Shadowrocket（小火箭）](/clients/shadowrocket/) 代表的是“极致轻快、全协议开箱即用”的实用主义哲学，那么 Quantumult X 代表的则是**“高度可编程、精细化流量编排与可观测性”**的工程主义路线。
 
 它并不仅仅是一个把流量打包发往远程服务器的转发开关，而是一套完整嵌入在 iOS `NEPacketTunnelProvider` 沙箱之内的**网络流量处理管线**：它原生整合了自定义 DNS 策略引擎、远程/本地分层分流规则（Filter）、基于策略组的智能路由调度（Policy）、HTTPS 中间人解密与报文改写（MITM + Rewrite），以及一套面向开发者的 JavaScript 异步脚本与事件交互引擎（Task / Script）。
 
@@ -329,7 +329,7 @@ Quantumult X 底部工具栏提供的“网络活动”面板，是移动端同�
 
 ### 11.3 苹果生态四大主力客户端多维选型矩阵
 
-为了帮助你在 [iOS / iPadOS 平台](/platforms/ios/) 做出最契合自身技术栈的决策，下表从六个核心工程维度对比了四大主流方案：
+为了帮助你在 [iOS / iPadOS 平台](/platform/ios/) 做出最契合自身技术栈的决策，下表从六个核心工程维度对比了四大主流方案：
 
 | 评估维度 | Quantumult X（圈 X） | [Shadowrocket（小火箭）](/clients/shadowrocket/) | [Stash](/clients/stash/) | [sing-box（官方 SFI）](/clients/sing-box/) |
 | :--- | :--- | :--- | :--- | :--- |
@@ -379,7 +379,7 @@ Quantumult X 底部工具栏提供的“网络活动”面板，是移动端同�
 
 ### 13.1 在 Apple Silicon Mac 上运行 Quantumult X 的现实边界
 
-与 Shadowrocket 类似，搭载 M 系列芯片的 Apple Silicon Mac 允许直接从 Mac App Store 安装已购的 iPadOS 版 Quantumult X，且无需重复付费。通过 iCloud 云盘同步，你的策略组、重写规则与脚本可以直接在 Mac 上一键复现。但从工程效率角度评估，它仅适合**轻度桌面网页与日常办公场景**；对于需要频繁使用终端（`git`、`curl`、`ssh`、`brew`、`docker`）的开发者，iPadOS 兼容层窗口缺乏 macOS 原生菜单栏的快捷切换与独立本地 HTTP/SOCKS5 代理端口的灵活编排，且依然受制于经典协议栈。因此，在 [macOS 桌面端](/platforms/mac/)，更务实的组合通常是桌面端使用原生开源的 **[Clash Verge Rev](/clients/clash-verge/)** 或 **[sing-box](/clients/sing-box/)**，移动端继续按需使用 Quantumult X。
+与 Shadowrocket 类似，搭载 M 系列芯片的 Apple Silicon Mac 允许直接从 Mac App Store 安装已购的 iPadOS 版 Quantumult X，且无需重复付费。通过 iCloud 云盘同步，你的策略组、重写规则与脚本可以直接在 Mac 上一键复现。但从工程效率角度评估，它仅适合**轻度桌面网页与日常办公场景**；对于需要频繁使用终端（`git`、`curl`、`ssh`、`brew`、`docker`）的开发者，iPadOS 兼容层窗口缺乏 macOS 原生菜单栏的快捷切换与独立本地 HTTP/SOCKS5 代理端口的灵活编排，且依然受制于经典协议栈。因此，在 [macOS 桌面端](/platform/mac/)，更务实的组合通常是桌面端使用原生开源的 **[Clash Verge Rev](/clients/clash-verge/)** 或 **[sing-box](/clients/sing-box/)**，移动端继续按需使用 Quantumult X。
 
 ### 13.2 跨生态规则与策略组语法映射对照表
 
@@ -401,7 +401,7 @@ Quantumult X 底部工具栏提供的“网络活动”面板，是移动端同�
 
 面对当前“中转机场仍大量保留 SS/Trojan，而自建 VPS 与前沿节点已全面转向 VLESS Reality / Hysteria2”的混合过渡期，你完全不必在 Quantumult X 与新一代协议客户端之间做非此即彼的极端二选一。
 
-在 [iOS 设备](/platforms/ios/) 上，系统允许同时安装多个代理客户端（同一时刻只激活其中一个 VPN 配置）。最稳健的进阶实践是采用**“主力分工 + 冷备冗余”双架构**：
+在 [iOS 设备](/platform/ios/) 上，系统允许同时安装多个代理客户端（同一时刻只激活其中一个 VPN 配置）。最稳健的进阶实践是采用**“主力分工 + 冷备冗余”双架构**：
 - **日常主力通道（Quantumult X）**：对接以 [IEPL 专线](/routes/iepl/) 或 [BGP 中转](/routes/bgp/) 为核心的 SS/Trojan/VMess 稳定线路，充分发挥圈 X 在精细分流、合规重写、交互式节点体检与清爽视觉面板上的全部优势。
 - **前沿协议冷备通道（[Shadowrocket](/clients/shadowrocket/) 或开源 [sing-box](/clients/sing-box/)）**：在手机上常备一个支持 VLESS Reality、Hysteria2 与 TUIC v5 的现代客户端，专门存放自己搭建的防封锁 VPS 节点或纯新协议订阅。一旦遇到极端网络波动、主力中转机场维护，或需要临时使用高丢包弱网抗干扰 QUIC 线路时，三秒内即可无缝切至冷备客户端接管，彻底消除单一协议栈带来的断联焦虑。
 

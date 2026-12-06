@@ -6,7 +6,7 @@ readingTime: "约 22 分钟"
 
 ## 七、iOS Network Extension 架构与 50MB 内存硬上限解剖
 
-在苹果移动生态中，**Shadowrocket（中文社区俗称“小火箭”）** 之所以能长期占据 [iOS 代理客户端](/platforms/ios/) 的主力位置，不仅因为其对 Shadowsocks、VMess、VLESS Reality、Trojan、Hysteria2、TUIC、WireGuard 等全协议栈的跟进速度极快，更核心的竞争力在于它对 **iOS 系统级网络扩展（Network Extension）严苛资源限制** 的极致工程克制。
+在苹果移动生态中，**Shadowrocket（中文社区俗称“小火箭”）** 之所以能长期占据 [iOS 代理客户端](/platform/ios/) 的主力位置，不仅因为其对 Shadowsocks、VMess、VLESS Reality、Trojan、Hysteria2、TUIC、WireGuard 等全协议栈的跟进速度极快，更核心的竞争力在于它对 **iOS 系统级网络扩展（Network Extension）严苛资源限制** 的极致工程克制。
 
 很多刚从桌面端（如 Windows 或 macOS）转向 iOS 的用户，习惯把动辄数万行甚至十几万行的桌面端规则集、去广告巨型列表全量塞进手机客户端，结果发现手机频繁出现“状态栏 VPN 图标突然消失”“锁屏一会儿就断流”“刷着刷着网页彻底转圈，必须重新进 App 开关一次”的现象。这并不是节点不稳定，而是触发了苹果操作系统著名的 **Network Extension 50MB 内存硬上限（Jetsam OOM 强杀）**。
 
@@ -283,7 +283,7 @@ Shadowrocket 原生支持极简的**链式代理（在落地节点的编辑页�
 | **终端 / 开发工具兼容** | 因走系统级 NE，大部分终端流量可被接管，但缺乏独立本地 HTTP/SOCKS5 代理端口灵活暴露 | 原生监听本地 `7897` 混合端口，极度适合 `curl`/`git`/`brew`/Docker/IDE 精细开发配置 | 同时提供 NE 接管与本地监听端口 |
 | **多机场策略组管理** | 单一主力节点为主，复杂多策略组切换不够直观 | 极强，支持 Merge/Script 覆写与海量策略组可视化管理 | 极强，完美兼容 Clash YAML 覆写 |
 
-**选型建议**：如果你是轻度 Mac 用户（主要使用浏览器、邮件和常见桌面应用），不想折腾 YAML 配置，且已经在 iPhone 上买过 Shadowrocket，那么在 M 系列 Mac 上直接安装 Shadowrocket 是一种极简省心的零成本方案；但如果你是**软件开发者、高频使用命令行与容器、或习惯精细管理多机场策略组**，强烈建议在 [macOS 平台](/platforms/mac/) 上使用原生的 **Clash Verge Rev**、**Stash** 或 **[sing-box](/clients/sing-box/)**。
+**选型建议**：如果你是轻度 Mac 用户（主要使用浏览器、邮件和常见桌面应用），不想折腾 YAML 配置，且已经在 iPhone 上买过 Shadowrocket，那么在 M 系列 Mac 上直接安装 Shadowrocket 是一种极简省心的零成本方案；但如果你是**软件开发者、高频使用命令行与容器、或习惯精细管理多机场策略组**，强烈建议在 [macOS 平台](/platform/mac/) 上使用原生的 **Clash Verge Rev**、**Stash** 或 **[sing-box](/clients/sing-box/)**。
 
 ### 12.2 Shadowrocket 高频踩坑排查决策树
 

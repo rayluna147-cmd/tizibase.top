@@ -53,7 +53,7 @@ readingTime: "约 22 分钟"
 
 ## 六、VMess 协议底层机制：AEAD 头部加密、时间窗校验与协议开销剖析
 
-**VMess（Versatile Messaging）** 是 Project V 诞生之初最具代表性的原创协议。与早期 [Shadowsocks](/protocol/shadowsocks/) 将密码直接派生为流加密密钥的简洁思路不同，VMess 在设计之初就试图构建一套“自包含”的加密与防重放认证体系——即便外层不套用 TLS，VMess 自身也具备完整的身份鉴别与载荷加密能力。
+**VMess（Versatile Messaging）** 是 Project V 诞生之初最具代表性的原创协议。与早期 [Shadowsocks](/protocol/ss/) 将密码直接派生为流加密密钥的简洁思路不同，VMess 在设计之初就试图构建一套“自包含”的加密与防重放认证体系——即便外层不套用 TLS，VMess 自身也具备完整的身份鉴别与载荷加密能力。
 
 ### 6.1 VMess 数据帧演进：从遗留 MD5 认证到强制 AEAD（AlterID = 0）
 

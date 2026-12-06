@@ -88,7 +88,7 @@ Android 系统出于路由安全设计，在任何时刻**只允许一个基于 
 
 在更换新安卓手机或重装系统时，如果手动重新逐一添加订阅链接、编辑几十条分应用绕过列表与自定义路由 JSON，往往非常耗时。v2rayNG 内置了完整的本地配置备份与恢复机制：
 - **全量配置导出与迁移**：在左侧抽屉菜单进入“设置”或配置管理，可将当前的订阅分组、手动添加的自建节点 URI、自定义路由规则与偏好设置打包备份为本地文件，通过有线 USB 或局域网加密传输至新手机后一键导入恢复。需要特别注意的是，分应用代理列表存储的是各应用的包名（Package Name），新手机须先安装好对应的银行与海外 App，恢复后的分应用规则才会对已安装应用生效。
-- **与桌面端 v2rayN 的单节点秒级互通**：由于 v2rayNG 与 [v2rayN](/clients/v2rayn/) 出自同一作者 2dust，两者的节点分享 URI 与二维码格式 100% 互通。在电脑端配置好一条复杂的 [VLESS Reality](/protocols/vless/) 或自建落地节点后，只需在 v2rayN 中右键“分享服务器”生成二维码，用手机 v2rayNG 右上角“+ -> 扫描二维码”即可毫秒级同步所有加密参数（UUID、公钥、ShortId、uTLS 指纹），零手工录入出错率。
+- **与桌面端 v2rayN 的单节点秒级互通**：由于 v2rayNG 与 [v2rayN](/clients/v2rayn/) 出自同一作者 2dust，两者的节点分享 URI 与二维码格式 100% 互通。在电脑端配置好一条复杂的 [VLESS Reality](/protocol/v2ray/) 或自建落地节点后，只需在 v2rayN 中右键“分享服务器”生成二维码，用手机 v2rayNG 右上角“+ -> 扫描二维码”即可毫秒级同步所有加密参数（UUID、公钥、ShortId、uTLS 指纹），零手工录入出错率。
 - **备份文件的脱敏与销毁**：导出的完整备份文件包含机场鉴权 Token 与自建节点密钥，迁移完成后应立即从微信文件传输助手、公开网盘或下载目录中彻底删除临时备份副本，切勿长期明文留存于云端相册或未加密同步盘中。
 
 ---
@@ -209,7 +209,7 @@ v2rayNG 顶部菜单的“路由设置”与“资产文件管理”允许用户
 
 相比固定宽带，移动蜂窝基站在高峰期存在更严苛的 CGNAT（运营商级网络地址转换）会话表超时与 UDP 限速策略：
 
-- **中国移动 5G / 中国电信 5G 蜂窝**：部分省份蜂窝核心网对持续高并发的 UDP 流量存在 QoS 限速或短时间内回收 NAT 映射表的问题。如果你在手机上使用 [Hysteria2](/protocols/hysteria2/) 或 WireGuard 节点时，发现刚开始测速很快、刷两分钟短视频后突然断流，切回基于 TCP 的 **[VLESS Reality](/protocols/vless/)** 或 **[Trojan](/protocols/trojan/)** 节点通常能彻底消除移动网络下的周期性断流。
+- **中国移动 5G / 中国电信 5G 蜂窝**：部分省份蜂窝核心网对持续高并发的 UDP 流量存在 QoS 限速或短时间内回收 NAT 映射表的问题。如果你在手机上使用 [Hysteria2](/protocol/sing-box/) 或 WireGuard 节点时，发现刚开始测速很快、刷两分钟短视频后突然断流，切回基于 TCP 的 **[VLESS Reality](/protocol/v2ray/)** 或 **[Trojan](/protocol/trojan/)** 节点通常能彻底消除移动网络下的周期性断流。
 - **Wi-Fi 与 5G 切换瞬间的连接恢复**：当你走出家门从 Wi-Fi 切换到 5G 时，底层 TCP 套接字的源 IP 会瞬间改变。v2rayNG 会监听 Android 系统的 `ConnectivityManager` 网络切换事件，自动通知底层重置失效连接池。若在电梯或地下车库彻底无信号后走出地面出现暂时假死，无需重启手机，只需在下拉快捷开关（Quick Settings Tile）中轻点一次关闭再开启 v2rayNG 磁贴即可在 1 秒内重建全新隧道。
 
 ### 11.4 移动端 Xray 自定义路由 JSON 模板与 Mux / Fragment 参数避坑
@@ -248,7 +248,7 @@ v2rayNG 顶部菜单的“路由设置”与“资产文件管理”允许用户
 ```
 
 在 v2rayNG 的高级开关中，还有两项经常被新手盲目勾选却适得其反的底层传输参数，必须明确其适用边界：
-- **切勿对现代协议盲目开启 Mux（多路复用）**：早期 VMess 时代开启 Mux 能减少 TCP 握手次数，但对于 **[VLESS + XTLS-Vision + Reality](/protocols/vless/)** 或 **[Hysteria2](/protocols/hysteria2/)** 这类已经自带原生流控与多路复用能力的现代协议，强行在 v2rayNG 全局设置中开启 Mux 会破坏 XTLS-Vision 的零拷贝转发机制、引发严重的队头阻塞（Head-of-Line Blocking），甚至导致服务器直接拒连。日常使用请务必保持“启用 Mux”为**关闭**状态。
+- **切勿对现代协议盲目开启 Mux（多路复用）**：早期 VMess 时代开启 Mux 能减少 TCP 握手次数，但对于 **[VLESS + XTLS-Vision + Reality](/protocol/v2ray/)** 或 **[Hysteria2](/protocol/sing-box/)** 这类已经自带原生流控与多路复用能力的现代协议，强行在 v2rayNG 全局设置中开启 Mux 会破坏 XTLS-Vision 的零拷贝转发机制、引发严重的队头阻塞（Head-of-Line Blocking），甚至导致服务器直接拒连。日常使用请务必保持“启用 Mux”为**关闭**状态。
 - **审慎使用 Fragment（TLS 分片）**：`Fragment` 功能将 TLS ClientHello 握手包拆分为多个微小 TCP 分段以对抗极端网络环境下的 SNI 阻断，但它会略微增加握手耗时，且**仅对基于标准 TLS 的传输（如 WS+TLS / gRPC+TLS）有效**，对 VLESS Reality 或 UDP 协议并无必要，常规商业中转机场与优质直连线路默认保持关闭即可。
 
 ### 11.5 订阅分组正则过滤与双线路灾备维护策略

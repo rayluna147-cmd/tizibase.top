@@ -360,7 +360,7 @@ iOS 的 NetworkExtension 提供了一个极其实用的原生自动化能力—�
 越来越多用户在 iPhone 上直接安装官方 ChatGPT、Claude、TikTok 或 Netflix App，却经常困惑：“明明节点延迟只有 40ms，为什么 App 一打开就提示 `Something went wrong`、频繁弹出 Cloudflare 人机验证、或者直接黑屏无内容？” 这背后涉及两层完全不同的机制：
 
 1. **网络层 IP 声誉与类型匹配**：
-   海外 AI 服务与流媒体平台普遍部署了严苛的 IP 风险画像数据库。大量共享机场的廉价出口属于被数千人高频并发轮询的 **机房广播 IP（Datacenter Broadcast IP）**，极易被 Cloudflare 或 OpenAI 标记为高风险机器人流量。对于 AI 与流媒体刚需场景，建议在代理客户端中为 `openai.com`、`anthropic.com`、`netflix.com` 等域名单独建立精细策略组，指向纯净度更高的 **原生 IP（Native IP）** 或 **住宅 ISP IP** 节点（关于机房 IP、原生 IP 与住宅 IP 的底层鉴别方法，可延伸阅读 [IP 类型与纯净度深度解析](/ips/)）。
+   海外 AI 服务与流媒体平台普遍部署了严苛的 IP 风险画像数据库。大量共享机场的廉价出口属于被数千人高频并发轮询的 **机房广播 IP（Datacenter Broadcast IP）**，极易被 Cloudflare 或 OpenAI 标记为高风险机器人流量。对于 AI 与流媒体刚需场景，建议在代理客户端中为 `openai.com`、`anthropic.com`、`netflix.com` 等域名单独建立精细策略组，指向纯净度更高的 **原生 IP（Native IP）** 或 **住宅 ISP IP** 节点（关于机房 IP、原生 IP 与住宅 IP 的底层鉴别方法，可延伸阅读 [IP 类型与纯净度深度解析](/ip/native/)）。
 2. **非网络层的系统特征与硬件指纹边界**：
    以 TikTok 等强地域管控 App 为例，除了校验出口 IP 归属地之外，客户端还会直接读取 iPhone 插入的 **SIM 卡运营商国家码（中国大陆为 460）**、系统区域设置与定位权限。因此，网络代理只能解决 IP 层与 DNS 层的归属地问题，无法绕过硬件 SIM 卡与系统级地域检测；遇到此类报错时，切勿陷入无休止更换代理客户端或重装配置文件的误区。
 
