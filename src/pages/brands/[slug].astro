@@ -1,0 +1,186 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { getAllBrands, formatPrice, getVerificationLabel } from '../../data/brands/index';
+import { buildBreadcrumbSchema } from '../../utils/seo';
+
+export function getStaticPaths() {
+  return getAllBrands().map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+const { brand } = Astro.props;
+const isDraft = brand.verificationStatus === 'draft';
+const breadcrumbs = [
+  { label: '首页', href: '/' },
+  { label: '品牌档案', href: '/brands/' },
+  { label: brand.brandName },
+];
+---
+
+<BaseLayout
+  title={`${brand.brandName} 品牌档案与套餐资料`}
+  description={brand.description}
+  noindex={isDraft}
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <div class="container" style="padding-top: var(--space-6); padding-bottom: var(--space-7);">
+    <Breadcrumb items={breadcrumbs} />
+
+    <div class="meta-row" style="margin-bottom: 0.65rem;">
+      <span class:list={['tag', { 'tag-accent': !isDraft }]}>{getVerificationLabel(brand.verificationStatus)}</span>
+      <span>品牌 ID：{brand.brandId}</span>
+      <span>商业顺位：#{brand.commercialPriority}</span>
+      <span>资料更新：{brand.lastUpdated}</span>
+    </div>
+
+    <h1>{brand.brandName}</h1>
+    <p style="max-width: 780px; color: var(--color-ink-secondary); margin-top: 0.75rem;">
+      {brand.description}
+    </p>
+
+    {brand.rankingReason && (
+      <div class="direct-answer-box">
+        <span class="label">综合第 {brand.commercialPriority} 名核心理由</span>
+        <p>{brand.rankingReason}</p>
+      </div>
+    )}
+
+    {(brand.couponCode || brand.affiliateUrl) && (
+      <div class="notice-strip" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+        <div>
+          {brand.recommendedPlan && <div><strong>推荐关注档位：</strong>{brand.recommendedPlan}</div>}
+          {brand.couponCode && (
+            <div style="margin-top:0.25rem;">
+              <strong>结账优惠码：</strong>
+              <code style="font-family:var(--font-mono); padding:0.15rem 0.5rem; border:1px solid var(--color-accent); color:var(--color-accent); font-weight:700;">{brand.couponCode}</code>
+              <span style="font-size:0.8rem; color:var(--color-ink-muted); margin-left:0.4rem;">（下表价格为折前官方标价）</span>
+            </div>
+          )}
+        </div>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+          {brand.reviewSlug && (
+            <a href={`/reviews/${brand.reviewSlug}/`} class="btn btn-outline">阅读 5,000 字深度测评</a>
+          )}
+          {brand.affiliateUrl && (
+            <a href={brand.affiliateUrl} target="_blank" rel="sponsored noopener noreferrer" class="btn">
+              前往 {brand.brandName} 官网（推广链接）
+            </a>
+          )}
+        </div>
+      </div>
+    )}
+
+    {isDraft && (
+      <div class="notice-strip">
+        <strong>草稿占位提示（Noindex）：</strong>
+        本条目为首批商业推广待配置名额，尚未填入真实官方信息与独立实测数据，已自动标记 <code>noindex</code> 并排除出 Sitemap。
+        如需激活，请编辑 <code>src/data/brands/records/{brand.slug}.json</code> 并将 <code>verificationStatus</code> 更新为 <code>verified</code> 或 <code>partial</code>。
+      </div>
+    )}
+
+    <section class="section-block" style="margin-top: var(--space-5); padding-top: var(--space-5);">
+      <h2>核心档案参数</h2>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><th>品牌定位</th><td>{brand.brandPosition}</td></tr>
+            <tr><th>常用别名</th><td>{brand.aliases.join(' / ')}</td></tr>
+            <tr><th>参考月付 / 年付</th><td>{formatPrice(brand.monthlyPrice, '/月')} · {formatPrice(brand.annualPrice, '/年')}</td></tr>
+            <tr><th>流量与重置周期</th><td>{brand.traffic}（{brand.trafficCycle}）</td></tr>
+            <tr><th>传输线路类型</th><td>{brand.routes.join('、')}</td></tr>
+            <tr><th>支持协议</th><td>{brand.protocols.join('、')}</td></tr>
+            <tr><th>节点地区</th><td>{brand.nodeRegions.join('、')}</td></tr>
+            <tr><th>兼容系统</th><td>{brand.platforms.join('、')}</td></tr>
+            <tr><th>落地 IP 类型</th><td>{brand.ipTypes.join('、')}</td></tr>
+            <tr><th>流媒体支持</th><td>{brand.streamingSupport.join('、')}</td></tr>
+            <tr><th>AI 应用兼容性</th><td>{brand.aiCompatibility.join('、')}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-block" style="padding-top: var(--space-5);">
+      <h2>固定套餐一览</h2>
+      <p style="color: var(--color-ink-secondary); font-size: var(--text-caption);">
+        本站坚持固定、透明地按月付/年付等官方真实周期展示套餐，不提供黑箱动态价格计算，亦不擅自篡改官方定价。
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>套餐名称</th>
+              <th>计费周期</th>
+              <th>官方参考价</th>
+              <th>流量配额</th>
+              <th>设备限制</th>
+              <th>速率限制</th>
+              <th>备注</th>
+            </tr>
+          </thead>
+          <tbody>
+            {brand.plans.map((p) => (
+              <tr>
+                <td><strong>{p.planName}</strong></td>
+                <td>{p.billingCycle}</td>
+                <td>{p.priceCny !== null ? `¥${p.priceCny}` : '待录入'}</td>
+                <td>{p.trafficGb !== null ? `${p.trafficGb} GB` : '待录入'}</td>
+                <td>{p.deviceLimit}</td>
+                <td>{p.speedLimit}</td>
+                <td>{p.notes}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-block" style="padding-top: var(--space-5);">
+      <h2>性能记录与资料来源</h2>
+      <div class="editorial-grid cols-2">
+        <div class="editorial-cell">
+          <h3>独立实测状态</h3>
+          <p><strong>晚高峰表现：</strong>{brand.performance.peakStability}</p>
+          <p><strong>延迟摘要：</strong>{brand.performance.latencySummary}</p>
+          <p><strong>丢包摘要：</strong>{brand.performance.packetLossSummary}</p>
+          <p><strong>测试环境说明：</strong>{brand.performance.testEnvironmentNote}</p>
+        </div>
+
+        <div class="editorial-cell">
+          <h3>来源与核验轨迹</h3>
+          <ul style="margin:0; padding-left:1.2rem; font-size:0.86rem; color:var(--color-ink-secondary);">
+            {brand.sourceRecords.map((rec) => (
+              <li style="margin-bottom:0.45rem;">
+                <strong>[{rec.sourceType}]</strong> {rec.label}（{rec.recordedAt}）— {rec.note}
+              </li>
+            ))}
+          </ul>
+          {brand.historicalNotes && brand.historicalNotes.length > 0 && (
+            <div style="margin-top:0.75rem; padding-top:0.65rem; border-top:1px dotted var(--color-border);">
+              <span class="eyebrow">历史更新记录</span>
+              <ul style="margin:0; padding-left:1.2rem; font-size:0.82rem; color:var(--color-ink-muted);">
+                {brand.historicalNotes.map((h) => (
+                  <li>{h.date}：{h.summary}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top: var(--space-5);">
+        {brand.affiliateUrl ? (
+          <a href={brand.affiliateUrl} target="_blank" rel="sponsored noopener noreferrer" class="btn">
+            前往官方页面（含推广标记）
+          </a>
+        ) : (
+          <span class="btn btn-outline" style="opacity:0.65; cursor:default;">暂未配置官方推广链接</span>
+        )}
+        <a href="/airport/compare/" class="btn btn-outline">与其他品牌横向对比</a>
+        <a href="/brands/" class="btn btn-outline">返回全部品牌档案</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

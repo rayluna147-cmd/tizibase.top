@@ -1,0 +1,50 @@
+:root {
+  /* 严格四色核心系统 */
+  --color-bg: #F7F7F5;
+  --color-ink: #242522;
+  --color-border: #DEDED8;
+  --color-accent: #8B7866;
+
+  /* 派生克制中性阶（基于核心四色，无额外高饱和色） */
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F0F0EC;
+  --color-ink-secondary: #4D4E49;
+  --color-ink-muted: #6E7069;
+  --color-accent-hover: #6E5D4E;
+  --color-accent-tint: rgba(139, 120, 102, 0.09);
+
+  /* 字体系统：出版物气质标题 + 现代无衬线正文 + 等宽技术代码 */
+  --font-editorial: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', Georgia, serif;
+  --font-sans: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* 统一字号层级 */
+  --text-display: clamp(2.125rem, 4vw, 3.125rem);
+  --text-h1: clamp(1.75rem, 3vw, 2.375rem);
+  --text-h2: clamp(1.375rem, 2.2vw, 1.625rem);
+  --text-h3: 1.1875rem;
+  --text-h4: 1.025rem;
+  --text-body: 1.0125rem;
+  --text-caption: 0.875rem;
+  --text-meta: 0.785rem;
+
+  /* 行高 */
+  --leading-tight: 1.25;
+  --leading-heading: 1.38;
+  --leading-body: 1.82;
+
+  /* 布局尺寸 */
+  --container-max: 1200px;
+  --prose-max: 760px;
+  --header-height: 68px;
+
+  /* 间距 */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+}

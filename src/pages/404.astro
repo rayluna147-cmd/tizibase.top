@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404 页面未找到｜梯子基地" noindex={true}>
+  <div class="container" style="padding-block: var(--space-8); max-width: 680px;">
+    <span class="eyebrow">HTTP 404 · NOT FOUND</span>
+    <h1>抱歉，未能找到您访问的页面。</h1>
+    <p style="margin-top: 1rem; color: var(--color-ink-secondary);">
+      该链接可能已调整或拼写有误。您可以返回首页、进入机场推荐频道，或使用全站搜索定位所需内容。
+    </p>
+    <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top: 1.5rem;">
+      <a href="/" class="btn">返回首页</a>
+      <a href="/search/" class="btn btn-outline">全站检索</a>
+      <a href="/airport/recommend/" class="btn btn-outline">机场推荐指南</a>
+    </div>
+  </div>
+</BaseLayout>

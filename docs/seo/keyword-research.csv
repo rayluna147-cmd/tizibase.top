@@ -1,0 +1,113 @@
+keyword,keyword_group,search_intent,target_url,supporting_keywords,priority,competition,serp_observation,source,verified_search_volume,research_date,content_status
+机场推荐,核心词,Commercial Investigation,/airport/recommend/,好用的机场;稳定机场推荐;2026机场推荐,P0,High,SERP以聚合榜单和评测博客为主，普遍缺少透明的评测方法与商业披露，存在深度对比缺口,Google/Bing SERP研究,unknown,2026-12-05,published
+梯子推荐,核心词,Commercial Investigation,/ladder/recommend/,科学上网梯子推荐;稳定梯子;电脑手机梯子,P0,High,泛需求用户多，常与VPN概念混淆，SERP内容多为营销软文，需要清晰科普机场与VPN区别,Google/Bing SERP研究,unknown,2026-12-05,published
+机场排名,核心词,Commercial Investigation,/airport/ranking/,机场梯队排名;靠谱机场排名;机场推荐排行,P0,High,多以梯队形式分层（高端专线/性价比/入门），但排序依据不透明,Google/Bing SERP研究,unknown,2026-12-05,published
+机场排行榜,核心词,Commercial Investigation,/airport/ranking/,最新机场排行榜;稳定机场榜单;年度机场榜,P0,High,与机场排名搜索意图高度重合，适合同页整合，重点展示分层维度与更新时间,Google/Bing SERP研究,unknown,2026-12-05,published
+机场评测,核心词,Commercial Investigation,/reviews/,机场深度评测;机场晚高峰评测;节点测速评测,P0,High,现有评测多只有单次测速截图，缺乏测试环境说明与方法论透明度,Google/Bing SERP研究,unknown,2026-12-05,published
+机场对比,核心词,Commercial Investigation,/airport/compare/,机场横向对比;套餐对比;线路价格对比,P0,Medium,用户希望按月付/年付、流量、线路、协议横向比较，交互式对比工具在中文SERP中稀缺,Google/Bing SERP研究,unknown,2026-12-05,published
+性价比机场,核心词,Commercial Investigation,/airport/value/,高性价比机场;20元左右机场;日常主力机场,P0,High,用户核心关注BGP中转与15-30元档位平衡，需要明确区分低价直连与中转性价比,Google/Bing SERP研究,unknown,2026-12-05,published
+便宜机场,核心词,Commercial Investigation,/airport/cheap/,低价机场;一元机场风险;学生党便宜机场,P0,High,大量低价引流页忽视超售与跑路风险，客观分析成本底线与避坑要点是差异化优势,Google/Bing SERP研究,unknown,2026-12-05,published
+稳定机场,核心词,Commercial Investigation,/airport/stable/,晚高峰稳定机场;不失联机场;办公稳定机场,P0,High,搜索者通常遭遇过晚高峰卡顿或跑路，关注IEPL/IPLC专线与多入口容灾,Google/Bing SERP研究,unknown,2026-12-05,published
+机场测速,核心词,Informational,/about/testing-methodology/,节点测速方法;机场速度测试;晚高峰测速,P1,Medium,科普测速工具、单线程与多线程区别及测速图局限性,Google/Bing SERP研究,unknown,2026-12-05,published
+机场价格,核心词,Commercial Investigation,/airport/compare/,机场多少钱一个月;机场套餐价格;流量单价,P1,Medium,用户关心月付/年付价格区间及不同线路类型的合理成本带,Google/Bing SERP研究,unknown,2026-12-05,published
+机场月付推荐,核心词,Commercial Investigation,/airport/recommend/,支持月付的机场;防跑路月付机场,P1,Medium,防跑路刚需强，月付筛选是机场推荐与品牌库核心卖点,Google/Bing SERP研究,unknown,2026-12-05,published
+机场年付推荐,核心词,Commercial Investigation,/airport/value/,年付优惠机场;按年付费机场风险,P1,Medium,需强调年付风险评估与老牌筛选标准，避免盲目推荐大额年付,Google/Bing SERP研究,unknown,2026-12-05,published
+机场哪个好,核心词,Commercial Investigation,/airport/selection-guide/,机场选哪家;新手买什么机场好,P0,High,决策前对比意图强，适合决策树与场景对照表,Google/Bing SERP研究,unknown,2026-12-05,published
+机场怎么选,核心词,Informational,/airport/selection-guide/,机场选购指南;新手怎么挑机场;避坑指南,P0,High,系统化选购方法论（线路/协议/付款周期/试错成本）在SERP中转化效果好,Google/Bing SERP研究,unknown,2026-12-05,published
+中转机场,线路词,Commercial Investigation,/routes/relay/,公网中转机场;国内中转节点;隧道中转,P0,High,SERP常见对比中转与直连、专线，技术原理解释普遍偏浅,Google/Bing SERP研究,unknown,2026-12-05,published
+BGP机场,线路词,Commercial Investigation,/routes/bgp/,BGP多线中转;三网BGP入口;BGP机场推荐,P0,High,主流性价比选择，用户常问BGP与普通单线中转区别,Google/Bing SERP研究,unknown,2026-12-05,published
+直连机场,线路词,Informational,/routes/direct/,直连节点机场;优化直连;CN2直连机场,P1,Medium,成本最低但晚高峰波动大，需解释普通直连与CN2 GIA/CMIN2优化直连差异,Google/Bing SERP研究,unknown,2026-12-05,published
+IPLC机场,线路词,Commercial Investigation,/routes/iplc/,IPLC专线机场;国际私有专线;不过墙专线,P0,High,高客单价词，市场上存在大量假专线宣传，需要提供辨别思路,Google/Bing SERP研究,unknown,2026-12-05,published
+IEPL机场,线路词,Commercial Investigation,/routes/iepl/,IEPL专线机场;以太网专线;IEPL和IPLC区别,P0,High,当前商业专线主流方案，用户强烈关注IEPL与IPLC技术及价格差异,Google/Bing SERP研究,unknown,2026-12-05,published
+专线机场,线路词,Commercial Investigation,/routes/iepl/,内网专线机场;高稳定专线梯子,P0,High,常与IPLC/IEPL并用，适合合并至IEPL/IPLC专题并互链,Google/Bing SERP研究,unknown,2026-12-05,published
+三网优化机场,线路词,Informational,/routes/bgp/,电信联通移动三网优化;CN2 GIA;AS9929;CMIN2,P1,Medium,宽带运营商差异导致体验分化，三网优化解释具有高专业价值,Google/Bing SERP研究,unknown,2026-12-05,published
+中转线路,线路词,Informational,/routes/relay/,中转线路原理;隧道加密转发,P1,Medium,偏技术科普，需用清晰路径图说明用户->入口->落地链路,Google/Bing SERP研究,unknown,2026-12-05,published
+直连线路,线路词,Informational,/routes/direct/,直连线路优缺点;直连晚高峰丢包,P1,Low,适合与直连机场同页覆盖,Google/Bing SERP研究,unknown,2026-12-05,published
+BGP线路,线路词,Informational,/routes/bgp/,BGP边界网关协议;多线BGP机房,P1,Medium,解释BGP自动选路与单点故障容灾机制,Google/Bing SERP研究,unknown,2026-12-05,published
+晚高峰稳定机场,线路词,Commercial Investigation,/airport/stable/,晚高峰不卡的机场;晚上8点到11点测速,P0,Medium,国内宽带晚高峰国际出口拥堵是核心痛点，具备高转化意图,Google/Bing SERP研究,unknown,2026-12-05,published
+原生IP机场,IP词,Commercial Investigation,/ip/native/,原生IP节点;流媒体原生IP;非广播IP,P0,High,用户关心解锁Netflix/Disney+/TikTok，需厘清原生IP与广播IP区别,Google/Bing SERP研究,unknown,2026-12-05,published
+家宽IP机场,IP词,Commercial Investigation,/ip/home/,家庭宽带IP;ISP IP;家宽落地节点,P0,Medium,跨境与AI风控需求增长，需说明普通机场极少提供真独享家宽,Google/Bing SERP研究,unknown,2026-12-05,published
+住宅IP机场,IP词,Commercial Investigation,/ip/residential/,住宅代理IP;双ISP住宅IP;纯净住宅IP,P0,High,与家宽IP高度相关，需明确住宅代理与传统机场的形态差异,Google/Bing SERP研究,unknown,2026-12-05,published
+静态IP机场,IP词,Commercial Investigation,/ip/static/,固定IP节点;静态独享IP;静态住宅IP,P1,Medium,适合跨境店铺、固定办公白名单场景，需区分静态机房与静态住宅,Google/Bing SERP研究,unknown,2026-12-05,published
+原生IP和住宅IP区别,IP词,Informational,/ip/native/,原生IP与家宽IP区别;机房IP与住宅IP,P0,Medium,典型AEO/GEO问答词，适合开头直接给出定义对比表,Google/Bing SERP研究,unknown,2026-12-05,published
+机场IP质量,IP词,Informational,/ip/native/,IP纯净度检测;欺诈值检测;机房IP风控,P1,Low,关注Scamalytics/IPQS等风控维度与共享IP污染问题,Google/Bing SERP研究,unknown,2026-12-05,published
+SS机场,协议词,Commercial Investigation,/protocol/ss/,Shadowsocks机场;SS-2022机场;SS节点,P1,Medium,专线与中转机场主力协议，强调轻量低延迟特性,Google/Bing SERP研究,unknown,2026-12-05,published
+SSR机场,协议词,Informational,/protocol/ssr/,ShadowsocksR机场;SSR还安全吗;SSR替代,P1,Low,历史遗留词，需明确指出已停止维护及迁移建议,Google/Bing SERP研究,unknown,2026-12-05,published
+V2Ray机场,协议词,Commercial Investigation,/protocol/v2ray/,VMess机场;VLESS Reality机场;Xray机场,P0,High,用户常把V2Ray协议、VMess/VLESS与客户端混称，需做实体消歧,Google/Bing SERP研究,unknown,2026-12-05,published
+Trojan机场,协议词,Commercial Investigation,/protocol/trojan/,Trojan协议机场;TLS伪装机场;Trojan节点,P0,Medium,主流商业机场常用协议之一，稳定性与兼容性良好,Google/Bing SERP研究,unknown,2026-12-05,published
+sing-box机场,协议词,Commercial Investigation,/protocol/sing-box/,支持sing-box订阅的机场;Hysteria2机场,P1,Medium,新兴趋势词，强调sing-box是通用代理内核平台而非单一协议,Google/Bing SERP研究,unknown,2026-12-05,published
+SS协议,协议词,Informational,/protocol/ss/,Shadowsocks协议原理;AEAD加密;SS2022,P1,Medium,技术百科需求，适合系统解释加密演进与适用场景,Google/Bing SERP研究,unknown,2026-12-05,published
+SSR协议,协议词,Informational,/protocol/ssr/,ShadowsocksR原理;混淆插件;SSR停更历史,P2,Low,历史归档与风险提示定位,Google/Bing SERP研究,unknown,2026-12-05,published
+V2Ray协议,协议词,Informational,/protocol/v2ray/,VMess协议;VLESS协议;WS+TLS;XTLS Reality,P0,High,需清晰区分Project V、VMess、VLESS与Xray-core的关系,Google/Bing SERP研究,unknown,2026-12-05,published
+Trojan协议,协议词,Informational,/protocol/trojan/,Trojan原理;HTTPS伪装;TLS握手特征,P1,Medium,解释Trojan如何复用标准HTTPS 443端口与证书体系,Google/Bing SERP研究,unknown,2026-12-05,published
+机场协议区别,协议词,Informational,/protocol/compare/,SS V2Ray Trojan区别;哪个代理协议更快,P0,Medium,高价值对比词，适合结构化表格与GEO直答结论,Google/Bing SERP研究,unknown,2026-12-05,published
+Clash机场,Clash词,Commercial Investigation,/clients/clash/,支持Clash订阅的机场;Clash节点;Clash生态,P0,High,中文区最高频客户端生态词之一，必须厘清原版Clash删库后的演进脉络,Google/Bing SERP研究,unknown,2026-12-05,published
+Clash订阅,Clash词,Informational,/knowledge/subscription-guide/,Clash订阅链接;YAML配置文件;订阅转换,P0,High,新手高频痛点，涉及YAML格式、客户端UA识别与订阅更新失败,Google/Bing SERP研究,unknown,2026-12-05,published
+Clash客户端,Clash词,Informational,/clients/clash/,Clash下载;Clash全平台客户端;Clash替代,P0,High,SERP充斥大量仿冒下载站，核验官方GitHub地址极具信任价值,Google/Bing SERP研究,unknown,2026-12-05,published
+Clash Verge机场,Clash词,Commercial Investigation,/clients/clash-verge/,Clash Verge Rev教程;Clash Verge订阅导入,P0,High,当前桌面端最主流活跃分支，基于Tauri与Mihomo内核,Google/Bing SERP研究,unknown,2026-12-05,published
+Clash Meta机场,Clash词,Informational,/clients/clash-meta/,Clash.Meta内核;MetaCubeX;Mihomo内核,P0,Medium,必须明确Clash Meta已更名为Mihomo且属于核心引擎而非单一GUI,Google/Bing SERP研究,unknown,2026-12-05,published
+Clash for Windows机场,Clash词,Informational,/clients/clash-for-windows/,CFW停更;Clash for Windows还能用吗;CFW替代,P0,High,历史搜索量依然庞大，必须明确说明2023年11月已永久停更并给出安全迁移方案,Google/Bing SERP研究,unknown,2026-12-05,published
+Clash Verge Rev,Clash词,Navigational,/clients/clash-verge/,Clash Verge Rev官网;GitHub下载;TUN模式配置,P0,High,官方仓库为clash-verge-rev/clash-verge-rev，活跃维护中,Google/Bing SERP研究,unknown,2026-12-05,published
+Mihomo机场,Clash词,Informational,/clients/clash-meta/,Mihomo内核支持;Mihomo配置;Hysteria2兼容,P1,Medium,与Clash Meta合并专题并做好同义实体标注,Google/Bing SERP研究,unknown,2026-12-05,published
+Clash配置教程,Clash词,Informational,/clients/clash-verge/,Clash规则分流;TUN模式开启;系统代理设置,P0,High,图文与步骤化配置需求强，重点覆盖导入订阅、规则模式与故障排查,Google/Bing SERP研究,unknown,2026-12-05,published
+小火箭机场,iOS词,Commercial Investigation,/clients/shadowrocket/,小火箭订阅;小火箭节点;iOS小火箭机场,P0,High,中文用户最常用俗称，与Shadowrocket机场同页整合,Google/Bing SERP研究,unknown,2026-12-05,published
+Shadowrocket机场,iOS词,Commercial Investigation,/clients/shadowrocket/,Shadowrocket下载;外区Apple ID;小火箭配置,P0,High,需强调仅通过非国区App Store正版购买，提示共享账号风险,Google/Bing SERP研究,unknown,2026-12-05,published
+Quantumult X机场,iOS词,Commercial Investigation,/clients/quantumult-x/,圈X教程;Quantumult X重写分流;QX订阅,P1,Medium,面向进阶iOS用户，突出分流策略、Rewrite与脚本能力,Google/Bing SERP研究,unknown,2026-12-05,published
+Stash机场,iOS词,Commercial Investigation,/clients/stash/,Stash iOS;苹果Clash客户端;Stash YAML配置,P1,Medium,定位iOS/macOS端原生兼容Clash规则的付费客户端,Google/Bing SERP研究,unknown,2026-12-05,published
+iPhone机场客户端,iOS词,Informational,/platform/ios/,苹果手机翻墙软件;iOS代理软件对比,P0,High,对比Shadowrocket/Quantumult X/Stash/sing-box，覆盖外区下载门槛,Google/Bing SERP研究,unknown,2026-12-05,published
+iOS机场客户端,iOS词,Informational,/platform/ios/,iPad代理客户端;Apple TV代理;iOS科学上网,P0,High,与iPhone机场客户端整合在iOS平台专题中,Google/Bing SERP研究,unknown,2026-12-05,published
+Shadowrocket订阅,iOS词,Informational,/clients/shadowrocket/,小火箭导入订阅;小火箭自动更新订阅,P1,Medium,包含扫码、剪贴板导入与一键导入常见报错排查,Google/Bing SERP研究,unknown,2026-12-05,published
+Windows机场,Windows词,Commercial Investigation,/platform/windows/,电脑机场推荐;Win11机场;PC科学上网,P0,High,Windows为桌面端第一大流量平台，主推Clash Verge Rev与v2rayN,Google/Bing SERP研究,unknown,2026-12-05,published
+机场Windows客户端,Windows词,Informational,/platform/windows/,Windows代理软件对比;Win10/11代理工具,P0,High,对比Clash Verge Rev、v2rayN、sing-box并说明CFW已停更,Google/Bing SERP研究,unknown,2026-12-05,published
+V2RayN机场,Windows词,Commercial Investigation,/clients/v2rayn/,v2rayN下载;v2rayN教程;2dust v2rayN,P0,High,经典开源GUI，支持Xray与sing-box双核切换，跨平台支持持续增强,Google/Bing SERP研究,unknown,2026-12-05,published
+Clash Verge Windows,Windows词,Informational,/clients/clash-verge/,Clash Verge Rev Windows安装;服务模式TUN,P1,Medium,Windows端开启TUN模式需安装服务模式，是高频排查点,Google/Bing SERP研究,unknown,2026-12-05,published
+Windows机场客户端教程,Windows词,Informational,/platform/windows/,Windows配置代理;系统代理与TUN区别,P1,Medium,覆盖安装、导入订阅、规则模式及防火墙冲突排查,Google/Bing SERP研究,unknown,2026-12-05,published
+Mac机场,Mac词,Commercial Investigation,/platform/mac/,macOS机场推荐;苹果电脑梯子;M系列Mac代理,P0,High,强调Apple Silicon (arm64) 与 Intel (x86_64) 安装包区分,Google/Bing SERP研究,unknown,2026-12-05,published
+机场Mac客户端,Mac词,Informational,/platform/mac/,Mac代理软件对比;Clash Verge Mac;Stash Mac,P0,High,对比Clash Verge Rev、Stash、v2rayN及sing-box,Google/Bing SERP研究,unknown,2026-12-05,published
+Mac客户端教程,Mac词,Informational,/platform/mac/,macOS损坏提示解决;xattr隔离属性;Mac TUN配置,P1,Medium,解决macOS Gatekeeper签名拦截与终端代理环境变量配置,Google/Bing SERP研究,unknown,2026-12-05,published
+macOS客户端比较,Mac词,Informational,/platform/mac/,Mac开源免费与付费代理对比,P1,Medium,横向对比免费开源与App Store付费工具的适用人群,Google/Bing SERP研究,unknown,2026-12-05,published
+Android机场,Android词,Commercial Investigation,/platform/android/,安卓梯子推荐;Android代理订阅,P0,High,与安卓机场同义词关联，重点覆盖v2rayNG、Clash Meta for Android及sing-box,Google/Bing SERP研究,unknown,2026-12-05,published
+安卓机场,Android词,Commercial Investigation,/platform/android/,安卓手机机场;鸿蒙机场客户端;安卓节点,P0,High,中文高频搜法，与Android机场同页整合，避免重复拆页,Google/Bing SERP研究,unknown,2026-12-05,published
+机场安卓客户端,Android词,Informational,/platform/android/,安卓代理软件推荐;APK下载架构arm64-v8a,P0,High,需提醒区分arm64-v8a与universal安装包及后台保活设置,Google/Bing SERP研究,unknown,2026-12-05,published
+v2rayNG机场,Android词,Commercial Investigation,/clients/v2rayng/,v2rayNG下载;2dust v2rayNG;v2rayNG配置,P0,High,安卓端最经典开源客户端，支持Xray协议栈与分应用代理,Google/Bing SERP研究,unknown,2026-12-05,published
+Android客户端教程,Android词,Informational,/platform/android/,安卓导入订阅;分应用代理;省电白名单,P1,Medium,解决国内ROM杀后台断连、VPN冲突等实际问题,Google/Bing SERP研究,unknown,2026-12-05,published
+Linux机场,Linux词,Commercial Investigation,/platform/linux/,Ubuntu机场;Debian代理;liunx机场(常见拼写变体),P1,Medium,面向开发者与服务器用户，记录liunx拼写变体但不单建低质页,Google/Bing SERP研究,unknown,2026-12-05,published
+Linux机场客户端,Linux词,Informational,/platform/linux/,Linux GUI代理;Clash Verge Linux;v2rayN Linux,P1,Medium,区分桌面发行版(AppImage/deb/rpm)与无头服务器CLI方案,Google/Bing SERP研究,unknown,2026-12-05,published
+Linux代理客户端,Linux词,Informational,/platform/linux/,Linux透明代理;systemd守护进程;环境变量代理,P1,Medium,覆盖http_proxy/all_proxy与TUN透明路由配置,Google/Bing SERP研究,unknown,2026-12-05,published
+sing-box Linux,Linux词,Informational,/clients/sing-box/,sing-box systemd配置;Linux内核代理,P1,Low,极客与轻量服务器首选方案,Google/Bing SERP研究,unknown,2026-12-05,published
+Linux配置教程,Linux词,Informational,/platform/linux/,Ubuntu配置Clash Verge;终端走代理,P1,Medium,提供systemd服务管理与curl/git代理排错思路,Google/Bing SERP研究,unknown,2026-12-05,published
+ChatGPT机场,AI与流媒体,Commercial Investigation,/knowledge/ai-access-guide/,ChatGPT可用节点;OpenAI地区限制;GPT防风控,P0,High,高频刚需词，核心痛点是共享IP触发Cloudflare人机验证与地区不支持,Google/Bing SERP研究,unknown,2026-12-05,published
+Claude机场,AI与流媒体,Commercial Investigation,/knowledge/ai-access-guide/,Claude防封号;Anthropic支持地区;Claude节点,P0,High,Claude对IP纯净度与地区一致性要求高于ChatGPT,Google/Bing SERP研究,unknown,2026-12-05,published
+Gemini机场,AI与流媒体,Commercial Investigation,/knowledge/ai-access-guide/,Google Gemini地区解锁;Gemini API代理,P0,Medium,需避开香港等不受支持地区，并注意Google账号地区与IP一致,Google/Bing SERP研究,unknown,2026-12-05,published
+Netflix机场,AI与流媒体,Commercial Investigation,/knowledge/streaming-guide/,解锁奈飞非自制剧;Netflix地区库;流媒体节点,P0,High,需解释自制剧与非自制剧解锁差异及DNS解锁机制,Google/Bing SERP研究,unknown,2026-12-05,published
+Disney+机场,AI与流媒体,Commercial Investigation,/knowledge/streaming-guide/,迪士尼流媒体解锁;Disney+节点推荐,P1,Medium,常与Netflix/YouTube Premium/TikTok打包检索,Google/Bing SERP研究,unknown,2026-12-05,published
+流媒体机场,AI与流媒体,Commercial Investigation,/knowledge/streaming-guide/,流媒体解锁机场;4K流畅观看;跨区流媒体,P0,High,综合解释带宽需求、原生IP与DNS解锁原理,Google/Bing SERP研究,unknown,2026-12-05,published
+AI应用访问,AI与流媒体,Informational,/knowledge/ai-access-guide/,AI工具代理配置;Cursor代理;API超时排查,P1,Medium,覆盖桌面AI IDE、终端CLI与浏览器访问的TUN模式要点,Google/Bing SERP研究,unknown,2026-12-05,published
+AI客户端连接问题,AI与流媒体,Informational,/troubleshooting/connection-failure/,AI客户端不走代理;TUN模式解决终端代理,P1,Medium,很多桌面/CLI应用不遵循系统代理，需开启TUN或配置环境变量,Google/Bing SERP研究,unknown,2026-12-05,published
+机场订阅怎么使用,故障与长尾,Informational,/knowledge/subscription-guide/,导入订阅链接;一键导入;手动添加订阅,P0,High,新手必经步骤，需要清晰分步流程与常见失败原因,Google/Bing SERP研究,unknown,2026-12-05,published
+机场订阅链接,故障与长尾,Informational,/knowledge/subscription-guide/,订阅地址泄露风险;重置订阅;订阅转换原理,P1,Medium,科普订阅链接本质、安全保管及UA自适应格式,Google/Bing SERP研究,unknown,2026-12-05,published
+节点延迟,故障与长尾,Informational,/knowledge/latency-packet-loss/,延迟测试原理;Ping与URL Test区别;真延迟,P1,Medium,纠正“延迟低等于速度快”的常见误区，解释TCPing与HTTP延迟差异,Google/Bing SERP研究,unknown,2026-12-05,published
+节点丢包,故障与长尾,Informational,/knowledge/latency-packet-loss/,丢包率高怎么办;晚高峰丢包;断流排查,P1,Medium,解释跨网QoS与物理链路拥塞导致的丢包表现,Google/Bing SERP研究,unknown,2026-12-05,published
+机场流量怎么算,故障与长尾,Informational,/knowledge/traffic-and-multiplier/,上传下载双向计费;流量重置周期;不限速与限速,P1,Medium,透明解释双向流量统计与月度重置机制,Google/Bing SERP研究,unknown,2026-12-05,published
+机场倍率,故障与长尾,Informational,/knowledge/traffic-and-multiplier/,0.1倍率节点;2x倍率;高倍率专线,P1,Medium,解释倍率计费公式及为何冷门/专线节点倍率不同,Google/Bing SERP研究,unknown,2026-12-05,published
+机场节点更新,故障与长尾,Informational,/knowledge/subscription-guide/,自动更新订阅;节点失效刷新,P2,Low,覆盖定时更新间隔设置与更新失败排错,Google/Bing SERP研究,unknown,2026-12-05,published
+晚高峰速度,故障与长尾,Informational,/knowledge/latency-packet-loss/,晚上看4K卡顿;运营商QoS限速,P1,Medium,分析20:00-23:30国内宽带国际出口拥堵机理,Google/Bing SERP研究,unknown,2026-12-05,published
+DNS问题,故障与长尾,Informational,/knowledge/dns-guide/,DNS污染;DNS泄露;Fake-IP与Redir-Host,P1,Medium,解释DoH/DoT、Fake-IP模式与国内网站解析缓慢的根源,Google/Bing SERP研究,unknown,2026-12-05,published
+客户端连接失败,故障与长尾,Informational,/troubleshooting/connection-failure/,连不上节点;timeout报错;系统时间不同步,P0,High,高频排错入口，提供从本地网络、时间同步、订阅有效到端口冲突的系统清单,Google/Bing SERP研究,unknown,2026-12-05,published
+TUN模式,故障与长尾,Informational,/knowledge/tun-vs-system-proxy/,虚拟网卡模式;TUN与系统代理区别;UWP与终端代理,P0,High,桌面与移动端核心概念，解决非浏览器软件无法代理的问题,Google/Bing SERP研究,unknown,2026-12-05,published
+系统代理,故障与长尾,Informational,/knowledge/tun-vs-system-proxy/,HTTP/SOCKS5系统代理;端口冲突,P1,Medium,与TUN模式同页深度对比，说明各自适用场景与局限,Google/Bing SERP研究,unknown,2026-12-05,published
+代理设置,故障与长尾,Informational,/knowledge/tun-vs-system-proxy/,规则模式;全局模式;直连模式区别,P1,Medium,科普Rule/Global/Direct三种出站模式的日常选用策略,Google/Bing SERP研究,unknown,2026-12-05,published
+订阅兼容性,故障与长尾,Informational,/knowledge/subscription-guide/,Clash与sing-box订阅不兼容;旧版客户端不支持Hysteria2,P1,Medium,解释协议演进导致的客户端解析失败与安全转换方案,Google/Bing SERP研究,unknown,2026-12-05,published
+机场和VPN的区别,扩展长尾,Informational,/ladder/recommend/,代理机场与传统VPN对比;分流效率差异,P0,Medium,新手最常见概念盲区，极佳的GEO直接回答段落,Google/Bing SERP研究,unknown,2026-12-05,published
+按量付费机场,扩展长尾,Commercial Investigation,/airport/value/,不限时流量包;备用机场选择,P1,Medium,轻度用户与容灾备用刚需，需注意不限时套餐的长期运营风险,Google/Bing SERP研究,unknown,2026-12-05,published
+机场跑路怎么防范,扩展长尾,Informational,/airport/selection-guide/,防跑路建议;备用梯子方案,P1,Low,实用风控策略：月付为主、主备搭配、避免盲从低价年付,Google/Bing SERP研究,unknown,2026-12-05,published
+Hysteria2协议,扩展长尾,Informational,/protocol/sing-box/,QUIC拥塞控制;抗丢包协议;Hy2节点,P1,Medium,近年直连与高丢包环境热门协议，需说明UDP QoS风险,Google/Bing SERP研究,unknown,2026-12-05,published
+VLESS Reality协议,扩展长尾,Informational,/protocol/v2ray/,XTLS Reality;无域名伪装;Xray协议,P1,Medium,当前自建与直连抗检测主流方案，归属V2Ray/Xray演进体系,Google/Bing SERP研究,unknown,2026-12-05,published
+Fake-IP是什么,扩展长尾,Informational,/knowledge/dns-guide/,Fake-IP原理;198.18.0.1段;DNS防泄露,P2,Low,Clash/Mihomo与sing-box常见DNS模式深度科普,Google/Bing SERP研究,unknown,2026-12-05,published
+Clash规则模式和全局模式区别,扩展长尾,Informational,/knowledge/tun-vs-system-proxy/,Rule模式;Global模式;国内网站变慢原因,P1,Medium,解决开启全局导致国内访问变慢与流量消耗过快的问题,Google/Bing SERP研究,unknown,2026-12-05,published
+机场订阅更新失败怎么办,扩展长尾,Informational,/troubleshooting/connection-failure/,拉取订阅超时;YAML语法错误;代理拉取订阅,P1,Medium,典型故障场景，提供检查域名屏蔽、开启代理更新等步骤,Google/Bing SERP研究,unknown,2026-12-05,published
+节点有延迟但打不开网页,扩展长尾,Informational,/troubleshooting/connection-failure/,延迟正常无法上网;DNS配置异常;端口被占用,P1,Medium,高频排错长尾词，涵盖DNS、代理开关、时间误差与节点过载排查,Google/Bing SERP研究,unknown,2026-12-05,published
+TikTok解锁节点,扩展长尾,Informational,/knowledge/streaming-guide/,TikTok原生IP;拔卡与语言地区匹配,P1,Medium,区分普通观看与运营防风控对IP纯净度的不同要求,Google/Bing SERP研究,unknown,2026-12-05,published
+Cursor代理配置,扩展长尾,Informational,/knowledge/ai-access-guide/,Cursor连接超时;HTTP/2兼容;TUN模式,P1,Medium,开发者高频长尾需求，纳入AI应用访问指南,Google/Bing SERP研究,unknown,2026-12-05,published
+新手梯子入门指南,扩展长尾,Informational,/faq/,新手翻墙常见问题;名词解释;第一步怎么开始,P0,Medium,承接零基础用户，建立从概念到客户端再到订阅的完整学习路径,Google/Bing SERP研究,unknown,2026-12-05,published
+机场审计规则是什么,扩展长尾,Informational,/faq/,屏蔽BT下载;屏蔽垃圾邮件;节点审计说明,P2,Low,帮助新手理解机场节点禁用P2P/BT与特定敏感端口的合规与风控原因,Google/Bing SERP研究,unknown,2026-12-05,published

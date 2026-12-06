@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { ROUTES_DB, IPS_DB } from '../../data/routes/index';
+import { PROTOCOLS_DB } from '../../data/protocols/index';
+import { buildBreadcrumbSchema, buildCollectionPageSchema, buildCanonical } from '../../utils/seo';
+
+const breadcrumbs = [
+  { label: '首页', href: '/' },
+  { label: '线路与协议' },
+];
+---
+
+<BaseLayout
+  title="线路技术、IP 类型与代理协议索引｜梯子基地"
+  description="系统索引中转机场、BGP机场、直连机场、IPLC/IEPL专线、原生IP/家宽IP/住宅IP/静态IP 以及 SS/SSR/V2Ray/Trojan/sing-box 协议知识。"
+  schemas={[
+    buildBreadcrumbSchema(breadcrumbs),
+    buildCollectionPageSchema('线路与协议技术索引', '跨境传输线路、落地IP与代理协议知识库', buildCanonical('/routes/')),
+  ]}
+>
+  <div class="container" style="padding-top: var(--space-6); padding-bottom: var(--space-7);">
+    <Breadcrumb items={breadcrumbs} />
+    <span class="eyebrow">ROUTES · IP · PROTOCOLS</span>
+    <h1>线路技术、IP 属性与代理协议索引</h1>
+    <p style="max-width: 780px; color: var(--color-ink-secondary); margin-top: 0.75rem;">
+      理解跨境代理体验的三个底层维度：<strong>传输线路</strong>决定延迟与晚高峰稳定性，<strong>落地 IP 属性</strong>决定流媒体与 AI 风控表现，<strong>通信协议</strong>决定加密开销与抗检测特性。
+    </p>
+
+    <section class="section-block" style="margin-top: var(--space-5); padding-top: var(--space-5);">
+      <div class="section-head">
+        <div>
+          <h2>跨境传输线路（5 类）</h2>
+          <p>从普通直连到 BGP 多线中转，再到不过公网防火墙的 IPLC / IEPL 专线。</p>
+        </div>
+      </div>
+      <div class="editorial-grid">
+        {ROUTES_DB.map((r) => (
+          <article class="editorial-cell">
+            <span class="tag">{r.costTier.split('（')[0]}</span>
+            <h3><a href={`/routes/${r.slug}/`}>{r.name}</a></h3>
+            <p>{r.directAnswer}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section-block" style="padding-top: var(--space-5);">
+      <div class="section-head">
+        <div>
+          <h2>落地 IP 类型（4 类）</h2>
+          <p>厘清原生 IP 与广播 IP、家宽/住宅 IP 与机房 IP、静态与动态的正交关系。</p>
+        </div>
+      </div>
+      <div class="editorial-grid cols-2">
+        {IPS_DB.map((ip) => (
+          <article class="editorial-cell">
+            <span class="tag">{ip.enName}</span>
+            <h3><a href={`/ip/${ip.slug}/`}>{ip.name}</a></h3>
+            <p>{ip.directAnswer}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section-block" style="padding-top: var(--space-5);">
+      <div class="section-head">
+        <div>
+          <h2>网络代理协议（5 篇 + 横向对比）</h2>
+          <p>对比 SS、SSR、V2Ray（VMess/VLESS Reality）、Trojan 与 sing-box 平台。</p>
+        </div>
+        <a href="/protocol/compare/" class="section-more">进入协议对比总表 →</a>
+      </div>
+      <div class="editorial-grid">
+        {PROTOCOLS_DB.map((p) => (
+          <article class="editorial-cell">
+            <div class="meta-row">
+              <span class="tag">{p.entityType}</span>
+              <span>{p.status}</span>
+            </div>
+            <h3><a href={`/protocol/${p.slug}/`}>{p.name}</a></h3>
+            <p>{p.directAnswer}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

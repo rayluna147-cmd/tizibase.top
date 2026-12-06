@@ -1,0 +1,70 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+const headings = [
+  { depth: 2, slug: 'dimensions', text: '一、核心评测维度' },
+  { depth: 2, slug: 'peak', text: '二、晚高峰采样与带宽口径' },
+  { depth: 2, slug: 'limits', text: '三、测速数据的客观局限性' },
+];
+---
+
+<ArticleLayout
+  title="机场评测方法与测速规范"
+  description="公开梯子基地的机场评测维度、晚高峰 20:00-23:30 采样原则、单线程与多线程测速差异及流媒体/AI 检测口径。"
+  category="评测方法"
+  directAnswer="科学的机场评测必须同时披露测试运营商（电信/联通/移动）、测试时段（尤其是晚高峰 20:00–23:30）、单线程与多线程吞吐差异以及测试日期；脱离网络环境与时间的单张满速截图不具备参考价值。"
+  publishedAt="2026-12-05"
+  updatedAt="2026-12-05"
+  keywords={['机场测速', '机场评测方法', '晚高峰测速']}
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '关于本站', href: '/about/' },
+    { label: '评测方法' },
+  ]}
+  headings={headings}
+  relatedLinks={[
+    { label: '节点延迟、丢包与晚高峰排查', href: '/knowledge/latency-packet-loss/' },
+    { label: '深度评测专栏', href: '/reviews/' },
+  ]}
+>
+  <h2 id="dimensions">一、核心评测维度</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>评测维度</th>
+          <th>核心观察指标</th>
+          <th>为何重要</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>线路架构与晚高峰表现</strong></td>
+          <td>20:00–23:30 丢包率、延迟抖动、4K 起播耗时</td>
+          <td>白天测速几乎所有节点都快，晚高峰才是检验带宽余量与线路真伪的试金石。</td>
+        </tr>
+        <tr>
+          <td><strong>单线程 vs 多线程速度</strong></td>
+          <td>单连接吞吐速率与并发连接上限</td>
+          <td>浏览网页、拉取代码与观看流媒体高度依赖单线程质量，仅看多线程跑满容易误判。</td>
+        </tr>
+        <tr>
+          <td><strong>IP 质量与服务兼容</strong></td>
+          <td>Netflix 非自制剧、Disney+、ChatGPT/Claude/Gemini 可用性</td>
+          <td>决定日常核心海外应用是否频繁触发人机验证或地区拦截。</td>
+        </tr>
+        <tr>
+          <td><strong>价格与计费透明度</strong></td>
+          <td>月付门槛、流量倍率、重置周期与设备限制</td>
+          <td>避免被“名义大流量 + 高倍率”或低价年付陷阱误导。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="peak">二、晚高峰采样与带宽口径</h2>
+  <p>本站品牌数据库中凡标注为“本站独立实测”的条目，均须记录测试日期、所处宽带运营商与是否处于晚高峰窗口；在尚未实际完成该品牌测试前，统一标注“待实测核验”，绝不以官方宣传图代替独立评测。</p>
+
+  <h2 id="limits">三、测速数据的客观局限性</h2>
+  <p>不同省市的运营商国际出口路由、本地光猫与 Wi-Fi 环境、以及机场自身节点的动态负载都会导致同一家机场在不同用户端呈现显著差异。因此，本站所有评测与档案资料仅作横向决策参考，实际选购前请务必结合月付小额试用亲自验证。</p>
+</ArticleLayout>

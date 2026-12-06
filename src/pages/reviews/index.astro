@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { buildBreadcrumbSchema, buildCollectionPageSchema, buildCanonical } from '../../utils/seo';
+
+const entries = (await getCollection('reviews', ({ data }) => !data.draft)).sort((a, b) =>
+  b.data.updatedAt.localeCompare(a.data.updatedAt)
+);
+
+const breadcrumbs = [
+  { label: '首页', href: '/' },
+  { label: '深度评测' },
+];
+---
+
+<BaseLayout
+  title="深度评测与线路价格分析专栏｜梯子基地"
+  description="梯子基地深度评测专栏：涵盖机场线路分析、套餐价格结构拆解、品牌评测框架与晚高峰稳定性评估。"
+  schemas={[
+    buildBreadcrumbSchema(breadcrumbs),
+    buildCollectionPageSchema('深度评测专栏', '机场品牌评测、线路分析与价格比较', buildCanonical('/reviews/')),
+  ]}
+>
+  <div class="container" style="padding-top: var(--space-6); padding-bottom: var(--space-7);">
+    <Breadcrumb items={breadcrumbs} />
+    <span class="eyebrow">REVIEWS &amp; DEEP ANALYSIS</span>
+    <h1>深度评测与分析专栏</h1>
+    <p style="max-width: 740px; color: var(--color-ink-secondary); margin-top: 0.75rem;">
+      所有评测文章严格遵守<a href="/about/testing-methodology/">评测方法</a>与<a href="/about/editorial-policy/">编辑原则</a>，区分客观技术事实、官方披露参数与实测状态。
+    </p>
+
+    <div class="editorial-grid cols-2" style="margin-top: var(--space-5);">
+      {entries.map((entry) => (
+        <article class="editorial-cell">
+          <div class="meta-row">
+            <span class="tag">{entry.data.category}</span>
+            <span>更新：{entry.data.updatedAt}</span>
+          </div>
+          <h3><a href={`/reviews/${entry.slug}/`}>{entry.data.title}</a></h3>
+          <p>{entry.data.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

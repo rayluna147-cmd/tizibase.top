@@ -1,0 +1,46 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+const headings = [
+  { depth: 2, slug: 'disclosure', text: '一、商业推广与返佣链接说明' },
+  { depth: 2, slug: 'separation', text: '二、商业顺位与客观评价分离机制' },
+  { depth: 2, slug: 'rel', text: '三、链接标记规范' },
+];
+---
+
+<ArticleLayout
+  title="商业推广披露与独立性声明"
+  description="说明梯子基地（TIZI BASE）的商业合作链接、rel=sponsored 标记规范以及商业推荐顺序与客观评测分离机制。"
+  category="透明度声明"
+  directAnswer="本站品牌档案与推荐页面中部分指向第三方机场官网的外链可能包含商业推广（Affiliate）参数，用户通过链接订阅时本站可能获得分成，但不会增加用户的购买成本。所有推广链接均标注 rel='sponsored'，且商业合作不影响故障提示与客观风险披露。"
+  publishedAt="2026-12-05"
+  updatedAt="2026-12-05"
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '关于本站', href: '/about/' },
+    { label: '商业推广披露' },
+  ]}
+  headings={headings}
+  relatedLinks={[
+    { label: '编辑原则', href: '/about/editorial-policy/' },
+    { label: '品牌档案库', href: '/brands/' },
+  ]}
+>
+  <h2 id="disclosure">一、商业推广与返佣链接说明</h2>
+  <p>维持长期稳定的技术文档写作、域名与托管运营需要持续成本。梯子基地通过在品牌档案库中接入经审核的商业推广链接来支撑站点长期维护。</p>
+
+  <h2 id="separation">二、商业顺位与客观评价分离机制</h2>
+  <p>在品牌数据结构中，本站严格区分以下六类信息来源：</p>
+  <ul>
+    <li>商业推荐顺序（<code>commercialPriority</code>）</li>
+    <li>官方宣传资料（<code>official</code>）</li>
+    <li>本站独立实测（<code>independent-test</code>）</li>
+    <li>历史测速与变更记录（<code>historical-log</code>）</li>
+    <li>用户提供资料（<code>user-submitted</code>）</li>
+    <li>尚未核实或草稿状态（<code>draft</code> / <code>pending</code>）</li>
+  </ul>
+  <p>无论是否存在商业推广合作，本站均如实披露月付防跑路原则、线路局限性与未核实字段，绝不承诺“永不跑路”或伪造虚假好评。</p>
+
+  <h2 id="rel">三、链接标记规范</h2>
+  <p>依据搜索引擎指南（Google 与 Bing 链接属性规范），所有具备商业推广性质的外链在 HTML 中均显式添加 <code>rel="sponsored noopener noreferrer"</code>，并在界面清晰标识。</p>
+</ArticleLayout>

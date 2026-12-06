@@ -1,0 +1,41 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+const headings = [
+  { depth: 2, slug: 'facts', text: '一、事实核验与禁止虚构原则' },
+  { depth: 2, slug: 'terms', text: '二、统一技术术语规范' },
+  { depth: 2, slug: 'updates', text: '三、定期复核与纠错流程' },
+];
+---
+
+<ArticleLayout
+  title="编辑原则与内容核验标准"
+  description="梯子基地内容生产与审核规范：坚持可核验事实、统一技术术语、标注未知与待核实信息，杜绝编造测速与虚假用户评价。"
+  category="编辑制度"
+  directAnswer="梯子基地所有文章与数据库条目遵循四大底线：不虚构亲测经历与测速截图、不编造品牌价格与运营资历、严格区分官方宣传与独立核验、对停止维护的软件和协议必须明确标注现状。"
+  publishedAt="2026-12-05"
+  updatedAt="2026-12-05"
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '关于本站', href: '/about/' },
+    { label: '编辑原则' },
+  ]}
+  headings={headings}
+  relatedLinks={[
+    { label: '评测方法与测速标准', href: '/about/testing-methodology/' },
+    { label: '商业推广披露', href: '/about/affiliate-disclosure/' },
+  ]}
+>
+  <h2 id="facts">一、事实核验与禁止虚构原则</h2>
+  <ul>
+    <li><strong>无真实资料则标明待核实：</strong>当品牌套餐、真实测速或搜索量数据尚不可获取时，页面明确标注“待核实”或保持草稿状态，绝不填充虚假数字。</li>
+    <li><strong>核验官方渠道：</strong>客户端百科中收录的所有 GitHub 仓库与 App Store 商店地址均经过人工核对，防止读者误入仿冒下载站。</li>
+    <li><strong>历史停更明确提示：</strong>对于 Clash for Windows、SSR 等已停止维护的项目，显著标注历史状态并提供现代安全替代方案。</li>
+  </ul>
+
+  <h2 id="terms">二、统一技术术语规范</h2>
+  <p>全站严格区分易混淆概念，包括但不限于：Clash 生态与 Mihomo 内核及 Clash Verge Rev 前端、sing-box 平台与底层协议、原生 IP 与家宽/住宅 IP、IPLC 电路专线与 IEPL 以太网专线。</p>
+
+  <h2 id="updates">三、定期复核与纠错流程</h2>
+  <p>每篇深度文章与品牌档案均记录发布日期与最近更新日期。若读者发现客户端新版本变动、链接失效或表述不严谨之处，可通过<a href="/about/contact/">联系与纠错页面</a>反馈，编辑部核实后将在正文与更新日志中同步修订。</p>
+</ArticleLayout>

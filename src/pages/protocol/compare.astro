@@ -1,0 +1,109 @@
+---
+import { getEntry } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { PROTOCOLS_DB } from '../../data/protocols/index';
+
+const docEntry = await getEntry('entity-docs', 'protocol-compare');
+const rendered = docEntry ? await docEntry.render() : null;
+const DeepContent = rendered?.Content;
+
+const baseHeadings = [
+  { depth: 2, slug: 'core-rule', text: '一、先看结论：机场用户该如何看待协议差异' },
+  { depth: 2, slug: 'matrix', text: '二、五大主流协议与平台横向对照表' },
+  { depth: 2, slug: 'evolution', text: '三、协议演进脉络：从 SS/SSR 到 Reality 与 Hysteria2' },
+  { depth: 2, slug: 'selection', text: '四、不同场景下的协议选用建议' },
+];
+const headings = [...baseHeadings, ...(rendered?.headings ?? [])];
+
+const faqs = [
+  {
+    q: '在高端 IEPL / IPLC 专线机场中，SS、Trojan、V2Ray 哪个速度更快？',
+    a: '在合规内网专线或优质中转隧道保护下，传输瓶颈主要在于带宽与物理延迟而非过墙伪装。此时加密开销极低的 Shadowsocks（AEAD / SS-2022）往往具备最低延迟与最省电的表现，Trojan 与 VLESS 次之，日常体感差异极小。',
+  },
+  {
+    q: 'SSR（ShadowsocksR）现在还能放心使用吗？',
+    a: '不推荐。SSR 原作者多年前已停止维护，安全强度与抗阻断能力落后，且现代核心（如 sing-box）正在逐步移除支持，建议优先迁移至 SS-AEAD、Trojan 或 VLESS/VMess。',
+  },
+  {
+    q: 'sing-box 是不是一种新的加密协议？',
+    a: '不是。sing-box 是新一代跨平台通用代理内核，它本身不定义单一加密协议，而是统一支持 SS-2022、VLESS Reality、Trojan、Hysteria2、TUIC 等全部主流与前沿协议。',
+  },
+];
+---
+
+<ArticleLayout
+  title="机场协议区别与横向对比：SS、SSR、V2Ray、Trojan、sing-box 全面解析"
+  description="系统对比 Shadowsocks (SS)、ShadowsocksR (SSR)、V2Ray (VMess/VLESS Reality)、Trojan 与 sing-box 平台在加密开销、抗检测能力、客户端兼容与机场实务中的核心差异。"
+  category="协议百科"
+  directAnswer="对于使用商业中转或 IEPL/IPLC 专线机场的用户，“线路质量”远比“协议名称”更决定速度与稳定性，SS、Trojan、V2Ray 体验相近；只有在无中转的公网直连环境下，具备强伪装或抗丢包能力的 VLESS Reality 与 Hysteria2（常见于 sing-box/Mihomo）才会体现明显优势。SSR 已属历史淘汰协议，不建议再选。"
+  publishedAt="2026-12-05"
+  updatedAt="2026-12-05"
+  readingTime={docEntry?.data.readingTime ?? '约 9 分钟'}
+  keywords={['机场协议区别', 'SS协议', 'SSR协议', 'V2Ray协议', 'Trojan协议', 'sing-box机场']}
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '线路与协议', href: '/routes/' },
+    { label: '代理协议对比' },
+  ]}
+  headings={headings}
+  faqs={faqs}
+  relatedLinks={[
+    ...PROTOCOLS_DB.map((p) => ({ label: `${p.name}（${p.fullName}）`, href: `/protocol/${p.slug}/` })),
+    { label: '中转、BGP 与 IEPL 线路对比', href: '/routes/bgp/' },
+  ]}
+>
+  <h2 id="core-rule">一、先看结论：机场用户该如何看待协议差异</h2>
+  <p>新手选购机场时最容易陷入“唯协议论”——认为某家机场只要用了最新协议就一定比老协议快。实际上，在现代商业机场架构中，协议扮演的角色取决于<strong>是否经过专线或国内隧道中转</strong>：</p>
+  <ul>
+    <li><strong>专线（IPLC/IEPL）与优质中转机场：</strong>数据通过私有内网或国内机房加密隧道出境，协议的抗审查压力极小，此时加密开销更低、移动端更省电的 <strong>Shadowsocks (AEAD / SS-2022)</strong> 与 <strong>Trojan</strong> 表现最为稳健。</li>
+    <li><strong>公网直连机场与自建节点：</strong>数据包直接穿越公网国际出口，此时协议的伪装特征与弱网拥塞控制至关重要，<strong>VLESS + XTLS-Reality</strong> 与基于 QUIC/UDP 的 <strong>Hysteria2 / TUIC</strong> 优势突出。</li>
+  </ul>
+
+  <h2 id="matrix">二、五大主流协议与平台横向对照表</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>协议 / 平台</th>
+          <th>实体属性</th>
+          <th>当前状态</th>
+          <th>性能开销</th>
+          <th>典型适用场景</th>
+        </tr>
+      </thead>
+      <tbody>
+        {PROTOCOLS_DB.map((p) => (
+          <tr>
+            <td><strong><a href={`/protocol/${p.slug}/`}>{p.name}</a></strong></td>
+            <td>{p.entityType}</td>
+            <td>{p.status}</td>
+            <td>{p.performanceOverhead}</td>
+            <td>{p.typicalUseCase}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="evolution">三、协议演进脉络：从 SS/SSR 到 Reality 与 Hysteria2</h2>
+  <p>回顾过去十余年的代理协议演进，本质上是在<strong>性能效率</strong>与<strong>流量伪装</strong>之间不断寻找新的平衡点：</p>
+  <ol>
+    <li><strong>第一阶段（轻量化加密）：</strong>Shadowsocks 以极简的 SOCKS5 对称加密开创了高效代理时代；随后 SSR 尝试通过混淆插件延寿，但最终停止维护。</li>
+    <li><strong>第二阶段（TLS 仿真与多传输层）：</strong>V2Ray（VMess）与 Trojan 将代理流量包裹进标准 HTTPS/TLS 通道，极大提高了特征识别成本，成为商业机场与自建生态的中流砥柱。</li>
+    <li><strong>第三阶段（零域名仿真与 QUIC 抗丢包）：</strong>以 Xray 的 VLESS + Reality、以及 sing-box / Mihomo 原生推动的 Hysteria2 与 TUIC 为代表，分别解决了证书维护成本与高丢包链路的速度衰减问题。</li>
+  </ol>
+
+  <h2 id="selection">四、不同场景下的协议选用建议</h2>
+  <ul>
+    <li><strong>日常主力使用中高端机场：</strong>优先关注机场线路（BGP / IEPL）与晚高峰带宽余量，协议支持 SS / Trojan / VMess / VLESS 任一主流标准即可。</li>
+    <li><strong>弱网高丢包直连备用：</strong>优先选择支持 Hysteria2 或 VLESS Reality 的节点，并搭配内置 Mihomo 内核的 Clash Verge Rev 或 sing-box 客户端。</li>
+    <li><strong>多端通用兼容：</strong>若同时使用老旧设备或多种 iOS 商业客户端，SS-AEAD 与 Trojan 的跨客户端解析成功率最高。</li>
+  </ul>
+
+  {DeepContent && (
+    <>
+      <hr />
+      <DeepContent />
+    </>
+  )}
+</ArticleLayout>

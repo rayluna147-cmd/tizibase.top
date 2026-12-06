@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { buildBreadcrumbSchema, buildCollectionPageSchema, buildCanonical } from '../../utils/seo';
+
+const entries = (await getCollection('troubleshooting', ({ data }) => !data.draft)).sort((a, b) =>
+  b.data.updatedAt.localeCompare(a.data.updatedAt)
+);
+
+const breadcrumbs = [
+  { label: '首页', href: '/' },
+  { label: '故障排查' },
+];
+---
+
+<BaseLayout
+  title="客户端连接失败与网络故障排查中心｜梯子基地"
+  description="针对机场节点连不上、订阅更新超时、有延迟打不开网页、AI客户端不走代理等常见故障的系统化排查手册。"
+  schemas={[
+    buildBreadcrumbSchema(breadcrumbs),
+    buildCollectionPageSchema('故障排查中心', '代理客户端与网络连接故障诊断', buildCanonical('/troubleshooting/')),
+  ]}
+>
+  <div class="container" style="padding-top: var(--space-6); padding-bottom: var(--space-7);">
+    <Breadcrumb items={breadcrumbs} />
+    <span class="eyebrow">TROUBLESHOOTING CENTER</span>
+    <h1>网络连接故障诊断与排查</h1>
+    <p style="max-width: 740px; color: var(--color-ink-secondary); margin-top: 0.75rem;">
+      遇到订阅拉取失败、节点有延迟但无法上网、系统代理残留或 AI 终端超时，按以下标准排查路径快速定位。
+    </p>
+
+    <div class="editorial-grid cols-2" style="margin-top: var(--space-5);">
+      {entries.map((entry) => (
+        <article class="editorial-cell">
+          <div class="meta-row">
+            <span class="tag">{entry.data.category}</span>
+            <span>更新：{entry.data.updatedAt}</span>
+          </div>
+          <h3><a href={`/troubleshooting/${entry.slug}/`}>{entry.data.title}</a></h3>
+          <p>{entry.data.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

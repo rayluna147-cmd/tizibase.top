@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { buildBreadcrumbSchema, buildCollectionPageSchema, buildCanonical } from '../../utils/seo';
+
+const breadcrumbs = [
+  { label: '首页', href: '/' },
+  { label: '机场推荐' },
+];
+
+const topics = [
+  { title: '机场推荐完整指南', tag: '核心支柱', href: '/airport/recommend/', desc: '从三大运营商网络差异、线路成本、付款周期到防跑路策略，系统建立机场选购判断标准。' },
+  { title: '梯子推荐完整指南', tag: '新手必读', href: '/ladder/recommend/', desc: '厘清“梯子”“机场”与传统商业 VPN 的技术边界，帮助新手少走弯路。' },
+  { title: '机场排名与分层排行榜', tag: '梯队参考', href: '/airport/ranking/', desc: '按高端专线、BGP 性价比、入门备用分层说明排位逻辑与适用人群。' },
+  { title: '机场横向对比工具', tag: '交互对比', href: '/airport/compare/', desc: '直接并排对比品牌数据库中的月付/年付价格、流量周期、线路、协议与核验状态。' },
+  { title: '性价比机场选购参考', tag: '主流主力', href: '/airport/value/', desc: '解析 15–35 元/月区间 BGP 中转的真实成本带与性价比评估维度。' },
+  { title: '便宜机场与避坑分析', tag: '风险提示', href: '/airport/cheap/', desc: '分析超低价与一元机场的超售机理、安全边界与备用定位。' },
+  { title: '晚高峰稳定机场专题', tag: '晚高峰', href: '/airport/stable/', desc: '聚焦 20:00–23:30 国际出口拥堵痛点，拆解 IEPL/IPLC 专线与多入口容灾。' },
+  { title: '机场怎么选：四步决策指南', tag: '方法论', href: '/airport/selection-guide/', desc: '按场景、本地宽带、月付测试与主备容灾四步完成理性决策。' },
+];
+---
+
+<BaseLayout
+  title="机场推荐专题频道｜梯子基地"
+  description="梯子基地机场推荐与选购频道：汇总机场推荐、梯子推荐、机场排行榜、横向对比、性价比、便宜避坑、晚高峰稳定与选购方法论。"
+  schemas={[
+    buildBreadcrumbSchema(breadcrumbs),
+    buildCollectionPageSchema('机场推荐频道', '中文机场推荐与选购体系总览', buildCanonical('/airport/')),
+  ]}
+>
+  <div class="container" style="padding-top: var(--space-6); padding-bottom: var(--space-7);">
+    <Breadcrumb items={breadcrumbs} />
+    <span class="eyebrow">AIRPORT RECOMMENDATION HUB</span>
+    <h1>机场推荐与选购体系</h1>
+    <p style="max-width: 760px; color: var(--color-ink-secondary); margin-top: 0.75rem;">
+      本频道承载本站的机场选购与搜索流量内容体系，所有推荐指南均坚持透明评测标准，与<a href="/brands/">品牌档案库</a>互相连接但不混淆客观技术分析与商业推广。
+    </p>
+
+    <div class="editorial-grid cols-2" style="margin-top: var(--space-5);">
+      {topics.map((t) => (
+        <article class="editorial-cell">
+          <span class="tag">{t.tag}</span>
+          <h3><a href={t.href}>{t.title}</a></h3>
+          <p>{t.desc}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

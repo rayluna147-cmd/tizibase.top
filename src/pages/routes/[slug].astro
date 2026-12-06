@@ -1,0 +1,137 @@
+---
+import { getEntry } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { ROUTES_DB } from '../../data/routes/index';
+
+export function getStaticPaths() {
+  return ROUTES_DB.map((route) => ({
+    params: { slug: route.slug },
+    props: { route },
+  }));
+}
+
+const { route } = Astro.props;
+const others = ROUTES_DB.filter((r) => r.slug !== route.slug);
+const docEntry = await getEntry('entity-docs', `routes-${route.slug}`);
+const rendered = docEntry ? await docEntry.render() : null;
+const DeepContent = rendered?.Content;
+
+const baseHeadings = [
+  { depth: 2, slug: 'architecture', text: '一、传输路径与底层技术原理' },
+  { depth: 2, slug: 'specs', text: '二、核心特征与指标评估' },
+  { depth: 2, slug: 'pros-cons', text: '三、优势与局限性分析' },
+  { depth: 2, slug: 'scenarios', text: '四、适用人群与典型避坑提示' },
+  { depth: 2, slug: 'comparison', text: '五、与其他跨境线路的横向对照' },
+];
+const headings = [...baseHeadings, ...(rendered?.headings ?? [])];
+
+const faqs = [
+  {
+    q: `${route.name}适合普通用户作为主力使用吗？`,
+    a: route.bestFor,
+  },
+  {
+    q: `${route.name}在晚高峰 20:00-23:30 表现如何？`,
+    a: route.peakPerformance,
+  },
+  {
+    q: `选购标注“${route.name.split('（')[0]}”的机场时最需要注意什么？`,
+    a: route.pitfalls.join('；'),
+  },
+];
+---
+
+<ArticleLayout
+  title={`${route.name}深度解析：原理、晚高峰表现与选购参考`}
+  description={route.directAnswer}
+  category="线路技术专题"
+  directAnswer={route.directAnswer}
+  publishedAt="2026-12-05"
+  updatedAt={route.lastUpdated}
+  readingTime={docEntry?.data.readingTime ?? '约 8 分钟'}
+  keywords={[route.name, route.enName, '机场线路', '晚高峰稳定']}
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '线路与协议', href: '/routes/' },
+    { label: route.name },
+  ]}
+  headings={headings}
+  faqs={faqs}
+  relatedLinks={[
+    ...others.map((o) => ({ label: o.name, href: `/routes/${o.slug}/` })),
+    { label: '原生 IP 与住宅 IP 区别', href: '/ip/native/' },
+    { label: '机场品牌档案库（按线路筛选）', href: '/brands/' },
+  ]}
+  references={[
+    { title: '梯子基地评测方法与晚高峰采样说明', url: '/about/testing-methodology/' },
+    { title: '节点延迟、丢包与晚高峰拥堵机理', url: '/knowledge/latency-packet-loss/' },
+  ]}
+>
+  <h2 id="architecture">一、传输路径与底层技术原理</h2>
+  <p>在跨境代理架构中，数据包从用户终端抵达海外目标服务器的路径直接决定了延迟下限、丢包率与抗干扰能力。<strong>{route.name}（{route.enName}）</strong>的典型数据路径如下：</p>
+  <pre><code>{route.pathDiagram}</code></pre>
+  <p>{route.technicalPrinciple}</p>
+  <p>在中文机场评测语境中，许多新手容易只关注客户端列表显示的“毫秒数（Ping）”，却忽略了背后真实的物理承载方式。事实上，相同地区的落地节点（例如均落地香港或日本），走公网普通直连、走多线 BGP 隧道中转、还是走点对点内网专线（IPLC/IEPL），在白天空闲时段可能差距不大，但在国内宽带晚高峰（20:00–23:30）以及特殊网络保障期间，体感差距往往是决定性的。</p>
+
+  <h2 id="specs">二、核心特征与指标评估</h2>
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        <tr><th>线路分类</th><td>{route.name}（{route.enName}）</td></tr>
+        <tr><th>公网出口经过情况</th><td>{route.crossesGFW}</td></tr>
+        <tr><th>晚高峰稳定性评估</th><td>{route.peakPerformance}</td></tr>
+        <tr><th>带宽与定价成本带</th><td>{route.costTier}</td></tr>
+        <tr><th>最佳适用场景</th><td>{route.bestFor}</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="pros-cons">三、优势与局限性分析</h2>
+  <h3>主要优势</h3>
+  <ul>
+    {route.pros.map((item) => <li>{item}</li>)}
+  </ul>
+  <h3>客观局限</h3>
+  <ul>
+    {route.cons.map((item) => <li>{item}</li>)}
+  </ul>
+
+  <h2 id="scenarios">四、适用人群与典型避坑提示</h2>
+  <p><strong>适用场景：</strong>{route.bestFor}</p>
+  <h3>选购与核验避坑要点</h3>
+  <ul>
+    {route.pitfalls.map((item) => <li>{item}</li>)}
+    <li>无论商家宣传口径多么高端，首次入手均建议优先选择月付或低额试用套餐，在自身常用的电信/联通/移动宽带下完成晚高峰实测后再考虑长期方案。</li>
+  </ul>
+
+  <h2 id="comparison">五、与其他跨境线路的横向对照</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>线路类型</th>
+          <th>过公网防火墙情况</th>
+          <th>晚高峰稳定性</th>
+          <th>成本区间</th>
+        </tr>
+      </thead>
+      <tbody>
+        {ROUTES_DB.map((item) => (
+          <tr>
+            <td><strong><a href={`/routes/${item.slug}/`}>{item.name.split('（')[0]}</a></strong></td>
+            <td>{item.crossesGFW}</td>
+            <td>{item.peakPerformance}</td>
+            <td>{item.costTier}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  {DeepContent && (
+    <>
+      <hr />
+      <DeepContent />
+    </>
+  )}
+</ArticleLayout>

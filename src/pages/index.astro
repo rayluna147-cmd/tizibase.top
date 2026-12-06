@@ -1,0 +1,679 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { HERO_HOT_KEYWORDS, SITE_CONFIG } from '../data/site';
+import {
+  getFeaturedBrands,
+  getBrandStats,
+  formatPrice,
+} from '../data/brands/index';
+import { ROUTES_DB, IPS_DB } from '../data/routes/index';
+import { CLIENTS_DB } from '../data/clients/index';
+import { PROTOCOLS_DB } from '../data/protocols/index';
+import { PLATFORMS_DB } from '../data/platforms/index';
+import { getAllPublishedEntries } from '../utils/content';
+import { buildItemListSchema } from '../utils/seo';
+
+const featuredBrands = getFeaturedBrands(SITE_CONFIG.featuredBrandLimit);
+const brandStats = getBrandStats();
+const latestArticles = (await getAllPublishedEntries()).slice(0, 9);
+
+const recommendMatrix = [
+  { title: '机场推荐完整指南', tag: '核心总览', href: '/airport/recommend/', desc: '按使用场景、运营商宽带与付款周期拆解机场选购逻辑，避免盲目跟风与跑路风险。' },
+  { title: '梯子推荐与 VPN 区别', tag: '新手必读', href: '/ladder/recommend/', desc: '厘清代理机场与传统商业 VPN 的底层架构差异，建立科学上网基础认知。' },
+  { title: '机场排名与分层排行榜', tag: '梯队参考', href: '/airport/ranking/', desc: '按高端专线、BGP 性价比、轻度备用分层说明排序依据，拒绝黑箱打分。' },
+  { title: '机场横向对比工具', tag: '交互对比', href: '/airport/compare/', desc: '按月付/年付、流量、线路、协议与 IP 类型直接对比品牌数据库条目。' },
+  { title: '性价比机场选购参考', tag: '主流主力', href: '/airport/value/', desc: '剖析 15–35 元/月档位的 BGP 中转成本结构，识别真正均衡的日常主力。' },
+  { title: '便宜机场与超售避坑', tag: '风控分析', href: '/airport/cheap/', desc: '解析极低价与一元机场的带宽经济学，明确备用定位与资金安全红线。' },
+  { title: '晚高峰稳定机场分析', tag: '稳定性', href: '/airport/stable/', desc: '聚焦晚 20:00–23:30 国际出口拥堵时段，说明 IEPL 专线与多入口容灾价值。' },
+  { title: '机场怎么选：决策指南', tag: '方法论', href: '/airport/selection-guide/', desc: '从需求评估、线路验证、月付试错到主备容灾的四步系统化选购流程。' },
+];
+
+const reviewHighlights = [
+  { title: '机场评测方法与测速规范', href: '/about/testing-methodology/', desc: '公开单线程/多线程测速差异、晚高峰采样口径与流媒体/AI 检测标准。' },
+  { title: '深度评测与横评专栏', href: '/reviews/', desc: '汇总品牌深度评测、线路分析与套餐单价拆解报告。' },
+  { title: '机场套餐与价格结构分析', href: '/airport/compare/', desc: '固定、直接呈现月付、年付、流量周期与倍率换算，不做不透明的动态推荐。' },
+  { title: '商业推广披露与编辑原则', href: '/about/affiliate-disclosure/', desc: '严格区分商业推广顺序、官方宣传资料与本站独立核验状态。' },
+];
+
+const knowledgeTopics = [
+  { title: '新手常见问题 FAQ', href: '/faq/', desc: '从零梳理机场、节点、订阅、倍率与审计规则等核心名词。' },
+  { title: '机场订阅链接与兼容性', href: '/knowledge/subscription-guide/', desc: '详解 Clash YAML、通用 Base64 与 sing-box 订阅机制及安全保管。' },
+  { title: '流量计费与节点倍率', href: '/knowledge/traffic-and-multiplier/', desc: '解释双向流量计算、0.1x/2x 倍率与重置周期。' },
+  { title: '节点延迟、丢包与晚高峰', href: '/knowledge/latency-packet-loss/', desc: '区分 ICMP Ping、TCPing 与真连接 URL Test，排查晚高峰拥堵。' },
+  { title: 'DNS 污染与 Fake-IP 原理', href: '/knowledge/dns-guide/', desc: '理解 DoH/DoT、Fake-IP 与国内解析慢的根因。' },
+  { title: 'TUN 模式与系统代理对比', href: '/knowledge/tun-vs-system-proxy/', desc: '解决终端、AI IDE、游戏不走系统代理的核心原理。' },
+  { title: 'ChatGPT / Claude / Gemini 访问', href: '/knowledge/ai-access-guide/', desc: '围绕地区限制、IP 纯净度与桌面 AI 工具代理配置给出实操方案。' },
+  { title: 'Netflix / Disney+ / TikTok 流媒体', href: '/knowledge/streaming-guide/', desc: '区分原生 IP 与 DNS 解锁，解析非自制剧解锁与 4K 带宽需求。' },
+  { title: '客户端连接失败与故障排查', href: '/troubleshooting/connection-failure/', desc: '按时间同步、代理残留、订阅超时、端口冲突逐步定位断连问题。' },
+];
+
+const homeSchema = buildItemListSchema(
+  '梯子基地核心专题目录',
+  recommendMatrix.map((item) => ({ name: item.title, url: item.href }))
+);
+---
+
+<BaseLayout
+  title="TIZI BASE｜梯子基地 — 机场推荐与网络技术指南"
+  description={SITE_CONFIG.defaultDescription}
+  schemas={[homeSchema]}
+>
+  <!-- 第一部分：品牌首页 Hero -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-primary hero-animate">
+        <span class="eyebrow">TIZI BASE · NETWORK KNOWLEDGE &amp; AIRPORT GUIDE</span>
+        <h1 class="hero-title">机场推荐与网络技术指南。</h1>
+        <p class="hero-subtitle">
+          从机场品牌、线路类型到 Clash、小火箭和各平台客户端，整理实用的网络知识与选购参考。
+        </p>
+
+        <div class="hero-actions">
+          <a href="/airport/recommend/" class="btn">浏览机场推荐指南</a>
+          <a href="/brands/" class="btn btn-outline">查看品牌档案库 ({brandStats.total})</a>
+          <a href="/search/" class="btn btn-outline">站内全文检索</a>
+        </div>
+
+        <div class="hero-keywords">
+          <span class="kw-label">热门主题：</span>
+          {HERO_HOT_KEYWORDS.map((kw) => (
+            <a href={kw.href} class="tag">{kw.label}</a>
+          ))}
+        </div>
+      </div>
+
+      <aside class="hero-index">
+        <div class="hero-index-title">三大内容体系导航</div>
+        <ol class="pillar-list">
+          <li>
+            <a href="/airport/">
+              <span class="pillar-num">01</span>
+              <div>
+                <strong>搜索与选购体系</strong>
+                <p>机场推荐、梯子指南、排行榜、性价比与避坑分析。</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="/routes/">
+              <span class="pillar-num">02</span>
+              <div>
+                <strong>网络与客户端知识体系</strong>
+                <p>中转/BGP/IPLC/IEPL、IP 类型、协议与五端客户端百科。</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="/brands/">
+              <span class="pillar-num">03</span>
+              <div>
+                <strong>可扩展品牌档案数据库</strong>
+                <p>统一数据结构、固定套餐周期展示、商业披露与核验状态透明。</p>
+              </div>
+            </a>
+          </li>
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 第二部分：机场推荐 -->
+  <section class="section-block">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">01 · AIRPORT GUIDE</span>
+          <h2>机场推荐与选购专题</h2>
+          <p>面向不同预算、运营商与使用场景的系统化参考，帮助建立理性判断框架，而非盲从营销榜单。</p>
+        </div>
+        <a href="/airport/" class="section-more">进入机场推荐频道 →</a>
+      </div>
+
+      <div class="editorial-grid cols-4">
+        {recommendMatrix.map((item) => (
+          <article class="editorial-cell">
+            <span class="tag">{item.tag}</span>
+            <h3><a href={item.href}>{item.title}</a></h3>
+            <p>{item.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 第三部分：机场品牌档案（动态读取品牌数据库） -->
+  <section class="section-block">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">02 · BRAND REGISTRY</span>
+          <h2>机场品牌档案库</h2>
+          <p>
+            动态读取 <code>src/data/brands/records/</code> 品牌数据库（当前收录 <strong>{brandStats.total}</strong> 家合作品牌，支持无限扩展）。
+            以下按综合性价比、套餐门槛与适用面从第 1 至第 6 顺位排列，所有官方标价均为折前价，可搭配对应优惠码使用。
+          </p>
+        </div>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <a href="/airport/compare/" class="section-more">品牌横向对比 →</a>
+          <a href="/brands/" class="section-more">全部品牌与筛选 →</a>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>排名 / 品牌</th>
+              <th>折前起步价与首推档位</th>
+              <th>流量 / 周期</th>
+              <th>优惠码</th>
+              <th>深度测评</th>
+              <th>官网直达</th>
+            </tr>
+          </thead>
+          <tbody>
+            {featuredBrands.map((brand) => (
+              <tr>
+                <td>
+                  <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+                    <span class="tag tag-accent">No.{brand.commercialPriority}</span>
+                    <strong><a href={`/brands/${brand.slug}/`} style="color:var(--color-ink);">{brand.brandName}</a></strong>
+                  </div>
+                  <div style="font-size:0.8rem; color:var(--color-ink-secondary); margin-top:0.25rem;">{brand.brandPosition}</div>
+                </td>
+                <td>
+                  <div>{formatPrice(brand.monthlyPrice, '/月起')}{brand.annualPrice ? ` · 年付 ¥${brand.annualPrice}` : ''}</div>
+                  {brand.recommendedPlan && (
+                    <div style="font-size:0.78rem; color:var(--color-accent); margin-top:0.2rem;">{brand.recommendedPlan}</div>
+                  )}
+                </td>
+                <td>
+                  <div>{brand.traffic}</div>
+                  <div style="font-size:0.78rem; color:var(--color-ink-muted);">{brand.trafficCycle}</div>
+                </td>
+                <td>
+                  {brand.couponCode ? (
+                    <code style="font-family:var(--font-mono); font-size:0.82rem; padding:0.15rem 0.45rem; border:1px solid var(--color-border); background:var(--color-surface);">{brand.couponCode}</code>
+                  ) : '—'}
+                </td>
+                <td>
+                  <div style="display:flex; flex-direction:column; gap:0.25rem;">
+                    {brand.reviewSlug && <a href={`/reviews/${brand.reviewSlug}/`} class="section-more">5千字测评 →</a>}
+                    <a href={`/brands/${brand.slug}/`} style="font-size:0.78rem; color:var(--color-ink-muted);">参数档案</a>
+                  </div>
+                </td>
+                <td>
+                  {brand.affiliateUrl ? (
+                    <a
+                      href={brand.affiliateUrl}
+                      target="_blank"
+                      rel="sponsored noopener noreferrer"
+                      class="btn btn-outline"
+                      style="padding:0.35rem 0.65rem; font-size:0.78rem; white-space:nowrap;"
+                    >
+                      官网入口
+                    </a>
+                  ) : (
+                    <span class="tag">待配置</span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第四部分：线路与 IP 技术专题 -->
+  <section class="section-block">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">03 · ROUTES &amp; IP ARCHITECTURE</span>
+          <h2>线路技术与 IP 类型专题</h2>
+          <p>决定代理体验的核心不是宣传词，而是物理传输路径（中转/BGP/直连/IPLC/IEPL）与落地 IP 归属属性。</p>
+        </div>
+        <a href="/routes/" class="section-more">全部线路与 IP 索引 →</a>
+      </div>
+
+      <div class="split-editorial">
+        <div>
+          <h3 class="sub-column-title">跨境传输线路（5 类）</h3>
+          <div class="lined-list">
+            {ROUTES_DB.map((route) => (
+              <a href={`/routes/${route.slug}/`} class="lined-item">
+                <div>
+                  <strong>{route.name}</strong>
+                  <p>{route.directAnswer.slice(0, 68)}…</p>
+                </div>
+                <span class="meta-chip">{route.costTier.split('（')[0]}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h3 class="sub-column-title">落地 IP 属性（4 类）</h3>
+          <div class="lined-list">
+            {IPS_DB.map((ip) => (
+              <a href={`/ip/${ip.slug}/`} class="lined-item">
+                <div>
+                  <strong>{ip.name}</strong>
+                  <p>{ip.directAnswer.slice(0, 68)}…</p>
+                </div>
+                <span class="meta-chip">{ip.enName.split(' ')[0]}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第五部分：客户端知识库 -->
+  <section class="section-block">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">04 · CLIENT ENCYCLOPEDIA</span>
+          <h2>代理客户端实体百科</h2>
+          <p>核验官方仓库与维护状态，严格区分内核（Mihomo / sing-box）与图形前端（Clash Verge Rev / Shadowrocket / v2rayN），明确标注已停更软件。</p>
+        </div>
+        <a href="/clients/" class="section-more">进入客户端百科库 →</a>
+      </div>
+
+      <div class="editorial-grid cols-2">
+        {CLIENTS_DB.map((client) => (
+          <article class="editorial-cell">
+            <div class="meta-row">
+              <span class:list={['tag', { 'tag-accent': client.maintenanceStatus === '活跃维护' }]}>
+                {client.maintenanceStatus}
+              </span>
+              <span>{client.platforms.join(' / ')}</span>
+            </div>
+            <h3><a href={`/clients/${client.slug}/`}>{client.name}</a></h3>
+            <p>{client.summary}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 第六部分：协议知识库 -->
+  <section class="section-block">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">05 · PROTOCOLS</span>
+          <h2>网络代理协议知识库</h2>
+          <p>拆解 SS、SSR、V2Ray（VMess/VLESS Reality）、Trojan 与 sing-box 平台在加密开销、伪装能力与机场实务中的差异。</p>
+        </div>
+        <a href="/protocol/compare/" class="section-more">协议横向对比 →</a>
+      </div>
+
+      <div class="editorial-grid">
+        {PROTOCOLS_DB.map((proto) => (
+          <article class="editorial-cell">
+            <div class="meta-row">
+              <span class="tag">{proto.entityType}</span>
+              <span>{proto.status}</span>
+            </div>
+            <h3><a href={`/protocol/${proto.slug}/`}>{proto.name}</a></h3>
+            <p>{proto.directAnswer.slice(0, 96)}…</p>
+          </article>
+        ))}
+        <article class="editorial-cell">
+          <div class="meta-row">
+            <span class="tag tag-accent">横向对照</span>
+            <span>决策参考</span>
+          </div>
+          <h3><a href="/protocol/compare/">不同代理协议的区别与选用</a></h3>
+          <p>专线看线路、直连看伪装：一表看懂 SS、SSR、VMess、VLESS、Trojan 与 Hysteria2 适用边界。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第七部分：设备教程（带交互式系统切换） -->
+  <section class="section-block">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">06 · PLATFORM GUIDES</span>
+          <h2>全平台设备配置教程</h2>
+          <p>覆盖 Windows、Mac、Android（安卓）、iOS（iPhone/iPad）与 Linux 五大操作系统，一键切换查看对应首选客户端与实操要点。</p>
+        </div>
+        <a href="/platform/windows/" class="section-more">进入系统教程 →</a>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="选择操作系统">
+        {PLATFORMS_DB.map((plat, idx) => (
+          <button
+            type="button"
+            role="tab"
+            class:list={['filter-btn', { active: idx === 0 }]}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            data-platform-tab={plat.slug}
+          >
+            {plat.name}
+          </button>
+        ))}
+      </div>
+
+      <div class="platform-panels">
+        {PLATFORMS_DB.map((plat, idx) => (
+          <div
+            class="platform-panel"
+            data-platform-panel={plat.slug}
+            hidden={idx !== 0}
+          >
+            <div class="platform-panel-grid">
+              <div>
+                <h3><a href={`/platform/${plat.slug}/`} style="color:var(--color-ink);">{plat.displayName}</a></h3>
+                <p style="margin-top:0.65rem; color:var(--color-ink-secondary);">{plat.directAnswer}</p>
+                <a href={`/platform/${plat.slug}/`} class="btn btn-outline" style="margin-top:0.5rem;">
+                  阅读完整 {plat.name} 教程 →
+                </a>
+              </div>
+              <div>
+                <span class="eyebrow">推荐客户端</span>
+                <ul class="platform-client-list">
+                  {plat.recommendedClients.map((c) => (
+                    <li>
+                      <a href={`/clients/${c.slug}/`}><strong>{c.name}</strong></a>
+                      <span>{c.role}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 第八部分：深度评测 -->
+  <section class="section-block">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">07 · REVIEWS &amp; METHODOLOGY</span>
+          <h2>深度评测与透明方法论</h2>
+          <p>拒绝伪造测速截图与虚构体验。所有评测先公开测试口径、数据来源与商业披露边界。</p>
+        </div>
+        <a href="/reviews/" class="section-more">进入评测专栏 →</a>
+      </div>
+
+      <div class="editorial-grid cols-4">
+        {reviewHighlights.map((item) => (
+          <article class="editorial-cell">
+            <h3><a href={item.href}>{item.title}</a></h3>
+            <p>{item.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 第九部分：网络知识 -->
+  <section class="section-block">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">08 · KNOWLEDGE BASE</span>
+          <h2>网络知识与故障诊断</h2>
+          <p>覆盖新手入门、订阅原理、流量倍率、延迟丢包、DNS、TUN 模式、AI 应用、流媒体解锁与连接排错。</p>
+        </div>
+        <a href="/knowledge/" class="section-more">全部网络知识 →</a>
+      </div>
+
+      <div class="editorial-grid">
+        {knowledgeTopics.map((topic) => (
+          <article class="editorial-cell">
+            <h3><a href={topic.href}>{topic.title}</a></h3>
+            <p>{topic.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 第十部分：最新文章（动态读取 Content Collections） -->
+  <section class="section-block">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">09 · LATEST PUBLICATIONS</span>
+          <h2>最新深度文章与更新</h2>
+          <p>动态读取本站全部已发布文章集合，按最近更新日期排序。</p>
+        </div>
+        <a href="/guides/" class="section-more">查看全部指南 →</a>
+      </div>
+
+      <div class="editorial-grid">
+        {latestArticles.map((art) => (
+          <article class="editorial-cell">
+            <div class="meta-row">
+              <span class="tag">{art.category}</span>
+              <span>{art.updatedAt}</span>
+            </div>
+            <h3><a href={art.href}>{art.title}</a></h3>
+            <p>{art.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-platform-tab]');
+  const panels = document.querySelectorAll<HTMLElement>('[data-platform-panel]');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.platformTab;
+      tabs.forEach((t) => {
+        const isCurrent = t.dataset.platformTab === target;
+        t.classList.toggle('active', isCurrent);
+        t.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+      });
+      panels.forEach((p) => {
+        p.hidden = p.dataset.platformPanel !== target;
+      });
+    });
+  });
+</script>
+
+<style>
+  .hero-section {
+    padding-top: var(--space-7);
+    padding-bottom: var(--space-7);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
+    gap: var(--space-7);
+    align-items: start;
+  }
+
+  .hero-title {
+    font-size: var(--text-display);
+    line-height: 1.18;
+    margin-bottom: var(--space-4);
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--color-ink-secondary);
+    max-width: 600px;
+    line-height: 1.75;
+    margin-bottom: var(--space-5);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-bottom: var(--space-5);
+  }
+
+  .hero-keywords {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .kw-label {
+    font-size: var(--text-meta);
+    color: var(--color-ink-muted);
+    font-family: var(--font-mono);
+  }
+
+  .hero-index {
+    border-top: 2px solid var(--color-ink);
+    border-bottom: 1px solid var(--color-border);
+    padding-top: var(--space-4);
+  }
+
+  .hero-index-title {
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    letter-spacing: 0.08em;
+    color: var(--color-ink-muted);
+    margin-bottom: var(--space-3);
+  }
+
+  .pillar-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pillar-list li {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .pillar-list a {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 0.75rem;
+    padding: 0.95rem 0;
+    color: var(--color-ink);
+  }
+
+  .pillar-list a:hover strong {
+    color: var(--color-accent);
+  }
+
+  .pillar-num {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--color-accent);
+    padding-top: 0.15rem;
+  }
+
+  .pillar-list p {
+    margin: 0.25rem 0 0;
+    font-size: 0.84rem;
+    color: var(--color-ink-secondary);
+    line-height: 1.55;
+  }
+
+  .split-editorial {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .sub-column-title {
+    font-size: 0.95rem;
+    font-family: var(--font-mono);
+    color: var(--color-ink-muted);
+    margin-bottom: var(--space-3);
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--color-ink);
+  }
+
+  .lined-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lined-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-ink);
+  }
+
+  .lined-item:hover strong {
+    color: var(--color-accent);
+  }
+
+  .lined-item p {
+    margin: 0.25rem 0 0;
+    font-size: 0.84rem;
+    color: var(--color-ink-secondary);
+  }
+
+  .meta-chip {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--color-accent);
+    white-space: nowrap;
+    padding-top: 0.15rem;
+  }
+
+  .platform-panel {
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    padding: 1.5rem;
+  }
+
+  .platform-panel-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .platform-client-list {
+    list-style: none;
+    margin: 0.35rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .platform-client-list li {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px dotted var(--color-border);
+    padding-bottom: 0.55rem;
+    font-size: 0.86rem;
+  }
+
+  .platform-client-list span {
+    color: var(--color-ink-secondary);
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid,
+    .split-editorial,
+    .platform-panel-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

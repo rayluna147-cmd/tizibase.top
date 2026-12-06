@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { HERO_HOT_KEYWORDS } from '../../data/site';
+
+const breadcrumbs = [
+  { label: '首页', href: '/' },
+  { label: '全站检索' },
+];
+---
+
+<BaseLayout
+  title="全站检索｜梯子基地"
+  description="使用 Pagefind 静态全文检索引擎搜索梯子基地全部机场指南、线路技术、协议百科、客户端教程与故障排查文章。"
+  noindex={true}
+>
+  <div class="container" style="padding-top: var(--space-6); padding-bottom: var(--space-8);" data-pagefind-ignore>
+    <Breadcrumb items={breadcrumbs} />
+    <span class="eyebrow">FULL-TEXT SEARCH · PAGEFIND</span>
+    <h1>全站内容检索</h1>
+    <p style="max-width: 700px; color: var(--color-ink-secondary); margin-top: 0.65rem;">
+      支持中文分词与全站静态全文检索（由 Pagefind 驱动，构建后自动索引所有正式文章与知识条目）。
+    </p>
+
+    <div class="search-box-wrap">
+      <div id="pagefind-search"></div>
+      <div id="pagefind-fallback" hidden class="notice-strip" style="margin-top:1rem;">
+        <strong>提示：</strong>Pagefind 索引文件在执行 <code>npm run build</code> 后生成。若当前处于 <code>astro dev</code> 开发模式，请先构建并通过 <code>npm run preview</code> 体验完整全文检索，或使用下方快捷专题入口。
+      </div>
+    </div>
+
+    <div style="margin-top: var(--space-6);">
+      <span class="eyebrow">常用检索专题</span>
+      <div class="filter-bar">
+        {HERO_HOT_KEYWORDS.map((kw) => (
+          <a href={kw.href} class="tag">{kw.label}</a>
+        ))}
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+<script is:inline>
+  window.addEventListener('DOMContentLoaded', async () => {
+    const container = document.getElementById('pagefind-search');
+    const fallback = document.getElementById('pagefind-fallback');
+    try {
+      const script = document.createElement('script');
+      script.src = '/pagefind/pagefind-ui.js';
+      script.onload = () => {
+        if (window.PagefindUI && container) {
+          const ui = new window.PagefindUI({
+            element: '#pagefind-search',
+            showSubResults: true,
+            showImages: false,
+            translations: {
+              placeholder: '输入关键词，例如：BGP、IEPL、原生IP、Clash Verge、小火箭、TUN模式...',
+              zero_results: '未找到与 [SEARCH_TERM] 匹配的内容，请尝试更换更简短的关键词。',
+              many_results: '共找到 [COUNT] 条与 [SEARCH_TERM] 相关的结果',
+              one_result: '共找到 [COUNT] 条与 [SEARCH_TERM] 相关的结果',
+            },
+          });
+          const params = new URLSearchParams(window.location.search);
+          const q = params.get('q');
+          if (q) ui.triggerSearch(q);
+        }
+      };
+      script.onerror = () => {
+        if (fallback) fallback.hidden = false;
+      };
+      document.head.appendChild(script);
+    } catch {
+      if (fallback) fallback.hidden = false;
+    }
+  });
+</script>
+
+<style>
+  .search-box-wrap {
+    margin-top: var(--space-5);
+    --pagefind-ui-scale: 0.95;
+    --pagefind-ui-primary: #8B7866;
+    --pagefind-ui-text: #242522;
+    --pagefind-ui-background: #FFFFFF;
+    --pagefind-ui-border: #DEDED8;
+    --pagefind-ui-tag: #F0F0EC;
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 0px;
+    --pagefind-ui-font: var(--font-sans);
+  }
+</style>

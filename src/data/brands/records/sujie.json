@@ -1,0 +1,98 @@
+{
+  "brandId": "brand-sujie",
+  "brandName": "速界",
+  "slug": "sujie",
+  "aliases": ["速界机场", "SpeedWorld"],
+  "description": "综合推荐排名第 4。同样提供 15 元/月 50G 起步门槛，向上梯度依次为极速版 25 元 130G、超速版 50 元 260G、光速版 99 元 550G 与跃迁版 200 元 1T，优惠码 sujie888。",
+  "brandPosition": "综合第 4 · 15元起月付 + 25元130G 阶梯清晰均衡",
+  "commercialPriority": 4,
+  "featuredOnHome": true,
+  "couponCode": "sujie888",
+  "recommendedPlan": "均衡关注：极速版 25元/月（130G）",
+  "reviewSlug": "sujie-review",
+  "rankingReason": "从 15元 50G 到 200元 1T 梯度工整，25元 130G（每 100G 约 19.2元）与 50元 260G 在中档表现平稳，但在 35元/250G 中档单价上略逊于第 3 名快狸，且无前两名的百元内年付小包，因此排在第 4 位。",
+  "plans": [
+    {
+      "planName": "基础套餐",
+      "billingCycle": "monthly",
+      "priceCny": 15,
+      "trafficGb": 50,
+      "deviceLimit": "以官网实时说明为准",
+      "speedLimit": "以官网实时说明为准",
+      "notes": "打折前 15元/月含 50G，适合轻度试水"
+    },
+    {
+      "planName": "极速版",
+      "billingCycle": "monthly",
+      "priceCny": 25,
+      "trafficGb": 130,
+      "deviceLimit": "以官网实时说明为准",
+      "speedLimit": "以官网实时说明为准",
+      "notes": "打折前 25元/月含 130G，适合日常主力"
+    },
+    {
+      "planName": "超速版",
+      "billingCycle": "monthly",
+      "priceCny": 50,
+      "trafficGb": 260,
+      "deviceLimit": "以官网实时说明为准",
+      "speedLimit": "以官网实时说明为准",
+      "notes": "打折前 50元/月含 260G，中重度追剧与办公"
+    },
+    {
+      "planName": "光速版",
+      "billingCycle": "monthly",
+      "priceCny": 99,
+      "trafficGb": 550,
+      "deviceLimit": "以官网实时说明为准",
+      "speedLimit": "以官网实时说明为准",
+      "notes": "打折前 99元/月含 550G，高流量主力档"
+    },
+    {
+      "planName": "跃迁版",
+      "billingCycle": "monthly",
+      "priceCny": 200,
+      "trafficGb": 1024,
+      "deviceLimit": "以官网实时说明为准",
+      "speedLimit": "以官网实时说明为准",
+      "notes": "打折前 200元/月含 1T 流量，顶配重度需求"
+    }
+  ],
+  "monthlyPrice": 15,
+  "annualPrice": null,
+  "traffic": "50G–1T/月（五档月付梯度）",
+  "trafficCycle": "按月重置",
+  "routes": ["BGP", "中转"],
+  "protocols": ["SS", "Trojan", "V2Ray"],
+  "nodeRegions": ["香港", "台湾", "日本", "新加坡", "美国等主流地区（以订阅实时列表为准）"],
+  "platforms": ["Windows", "Mac", "Android", "iOS", "Linux"],
+  "ipTypes": ["原生IP", "机房IP"],
+  "streamingSupport": ["主流流媒体解锁（以订阅节点实时标注为准）"],
+  "aiCompatibility": ["支持非受限地区 AI 访问（建议选日/新/美节点）"],
+  "performance": {
+    "peakStability": "商业综合推荐第 4；建议首月按 15元或 25元档位实测晚高峰本地宽带适配度",
+    "latencySummary": "待补充多运营商标准化采样日志",
+    "packetLossSummary": "待补充多运营商标准化采样日志",
+    "lastTestedAt": null,
+    "testEnvironmentNote": "套餐价格与推广优惠码已按项目方提供资料核验；本站不伪造第三方测速截图"
+  },
+  "affiliateUrl": "https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w",
+  "officialWebsite": "https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w",
+  "sourceRecords": [
+    {
+      "sourceType": "official",
+      "label": "官方五档套餐价格与优惠码 sujie888",
+      "url": "https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w",
+      "recordedAt": "2026-12-06",
+      "note": "打折前官方标价已录入，结账时可输入优惠码 sujie888"
+    }
+  ],
+  "verificationStatus": "partial",
+  "lastUpdated": "2026-12-06",
+  "historicalNotes": [
+    {
+      "date": "2026-12-06",
+      "summary": "正式录入速界五档套餐及优惠码 sujie888，确定综合第 4 顺位"
+    }
+  ]
+}

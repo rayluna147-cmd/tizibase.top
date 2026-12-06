@@ -1,0 +1,121 @@
+---
+import { getEntry } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { PLATFORMS_DB } from '../../data/platforms/index';
+
+export function getStaticPaths() {
+  return PLATFORMS_DB.map((platform) => ({
+    params: { slug: platform.slug },
+    props: { platform },
+  }));
+}
+
+const { platform } = Astro.props;
+const others = PLATFORMS_DB.filter((p) => p.slug !== platform.slug);
+const docEntry = await getEntry('entity-docs', `platform-${platform.slug}`);
+const rendered = docEntry ? await docEntry.render() : null;
+const DeepContent = rendered?.Content;
+
+const baseHeadings = [
+  { depth: 2, slug: 'recommended', text: `一、${platform.name} 平台推荐客户端对比` },
+  { depth: 2, slug: 'architecture', text: '二、系统架构与权限注意事项' },
+  { depth: 2, slug: 'setup', text: '三、从零到连接成功的四步配置流程' },
+  { depth: 2, slug: 'pitfalls', text: '四、常见避坑与排错要点' },
+];
+const headings = [...baseHeadings, ...(rendered?.headings ?? [])];
+---
+
+<ArticleLayout
+  title={platform.displayName}
+  description={platform.directAnswer}
+  category="设备系统教程"
+  directAnswer={platform.directAnswer}
+  publishedAt="2026-12-05"
+  updatedAt={platform.lastUpdated}
+  readingTime={docEntry?.data.readingTime ?? '约 7 分钟'}
+  keywords={[`${platform.name}机场`, ...platform.aliases, '客户端教程']}
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '网络知识', href: '/knowledge/' },
+    { label: `${platform.name} 教程` },
+  ]}
+  headings={headings}
+  faqs={platform.faqs}
+  relatedLinks={[
+    ...others.map((o) => ({ label: o.displayName, href: `/platform/${o.slug}/` })),
+    { label: '客户端连接失败通用排查手册', href: '/troubleshooting/connection-failure/' },
+  ]}
+>
+  <div class="filter-bar" data-pagefind-ignore style="margin-top:0; margin-bottom:1.5rem;">
+    <span style="font-family:var(--font-mono); font-size:0.78rem; color:var(--color-ink-muted);">切换系统：</span>
+    {PLATFORMS_DB.map((p) => (
+      <a
+        href={`/platform/${p.slug}/`}
+        class:list={['filter-btn', { active: p.slug === platform.slug }]}
+      >
+        {p.name}
+      </a>
+    ))}
+  </div>
+
+  <h2 id="recommended">一、{platform.name} 平台推荐客户端对比</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>客户端名称</th>
+          <th>定位与特点</th>
+          <th>费用属性</th>
+          <th>百科入口</th>
+        </tr>
+      </thead>
+      <tbody>
+        {platform.recommendedClients.map((c) => (
+          <tr>
+            <td><strong>{c.name}</strong></td>
+            <td>{c.role}</td>
+            <td>{c.free ? '开源免费' : '商业付费'}</td>
+            <td><a href={`/clients/${c.slug}/`}>查看教程 →</a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="architecture">二、系统架构与权限注意事项</h2>
+  <ul>
+    {platform.architectureNotes.map((note) => <li>{note}</li>)}
+  </ul>
+
+  <h2 id="setup">三、从零到连接成功的配置流程</h2>
+  <ol>
+    {platform.setupSteps.map((step) => <li>{step}</li>)}
+  </ol>
+
+  <h2 id="pitfalls">四、常见避坑与排错要点</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:35%;">常见问题</th>
+          <th>处理建议</th>
+        </tr>
+      </thead>
+      <tbody>
+        {platform.commonPitfalls.map((p) => (
+          <tr>
+            <td><strong>{p.title}</strong></td>
+            <td>{p.detail}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  {DeepContent && (
+    <>
+      <hr />
+      <DeepContent />
+    </>
+  )}
+</ArticleLayout>

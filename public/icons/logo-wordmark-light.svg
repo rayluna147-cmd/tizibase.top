@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 40" width="240" height="40" fill="none" role="img" aria-label="TIZI BASE 梯子基地">
+  <rect x="1" y="4" width="32" height="32" stroke="#F7F7F5" stroke-width="1.5"/>
+  <path d="M5.5 12.5H16V14.7H11.9V27.5H9.6V14.7H5.5V12.5Z" fill="#F7F7F5"/>
+  <path d="M17.8 12.5H23.5C25.6 12.5 26.9 13.6 26.9 15.4C26.9 16.7 26.2 17.7 25 18.2C26.5 18.7 27.4 19.8 27.4 21.4C27.4 23.5 25.8 24.8 23.4 24.8H17.8V12.5ZM20.1 17.5H23C24.1 17.5 24.7 16.9 24.7 15.9C24.7 14.9 24.1 14.3 23 14.3H20.1V17.5ZM20.1 22.9H23.2C24.4 22.9 25 22.3 25 21.2C25 20.1 24.4 19.5 23.2 19.5H20.1V22.9Z" fill="#F7F7F5"/>
+  <rect x="17.8" y="26.5" width="9.6" height="1.6" fill="#8B7866"/>
+  <text x="45" y="19" fill="#F7F7F5" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" letter-spacing="2">TIZI BASE</text>
+  <text x="45" y="33" fill="#8B7866" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="500" letter-spacing="1.5">梯子基地 · 网络知识出版物</text>
+</svg>

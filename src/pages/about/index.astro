@@ -1,0 +1,49 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+const headings = [
+  { depth: 2, slug: 'mission', text: '一、网站定位与内容使命' },
+  { depth: 2, slug: 'three-pillars', text: '二、三大内容体系的清晰边界' },
+  { depth: 2, slug: 'governance', text: '三、公开制度与透明文档' },
+];
+---
+
+<ArticleLayout
+  title="关于梯子基地（TIZI BASE）"
+  description="梯子基地（TIZI BASE，tizibase.top）是面向中文用户的网络知识、跨境线路原理、代理客户端百科与机场选购参考出版物。"
+  category="关于本站"
+  directAnswer="梯子基地（TIZI BASE）定位为专业中文技术出版物与知识库，致力于系统整理跨境传输线路、IP 属性、代理协议、全平台客户端配置及机场选购方法论，并坚持资料透明、拒绝虚构实测与商业披露清晰。"
+  publishedAt="2026-12-05"
+  updatedAt="2026-12-05"
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '关于本站' },
+  ]}
+  headings={headings}
+  relatedLinks={[
+    { label: '编辑原则', href: '/about/editorial-policy/' },
+    { label: '评测方法与测速规范', href: '/about/testing-methodology/' },
+    { label: '商业推广披露', href: '/about/affiliate-disclosure/' },
+    { label: '联系与纠错', href: '/about/contact/' },
+  ]}
+>
+  <h2 id="mission">一、网站定位与内容使命</h2>
+  <p>中文互联网中关于“机场推荐”“代理客户端”“中转与专线线路”的信息长期呈现两极分化：一端是高度碎片化、缺乏上下文的论坛讨论；另一端则是充斥虚假测速图、夸大承诺与过期客户端下载链接的营销页面。</p>
+  <p><strong>TIZI BASE｜梯子基地（tizibase.top）</strong>希望用专业技术媒体与文档出版物的标准，建立一套长期维护、结构清晰、可追溯来源的中文网络知识库。</p>
+
+  <h2 id="three-pillars">二、三大内容体系的清晰边界</h2>
+  <ul>
+    <li><strong>搜索与选购指南体系：</strong>围绕机场推荐、梯子指南、性价比、晚高峰稳定性与防跑路风控提供结构化方法论。</li>
+    <li><strong>网络技术与客户端知识体系：</strong>系统覆盖中转/BGP/直连/IPLC/IEPL、原生/家宽/住宅/静态 IP、SS/SSR/V2Ray/Trojan/sing-box 及五大操作系统实操教程。</li>
+    <li><strong>可扩展品牌档案库：</strong>使用统一数据结构记录品牌定位、固定套餐周期、核验状态与更新时间；未核实或未录入的条目一律保持草稿，绝不伪造。</li>
+  </ul>
+
+  <h2 id="governance">三、公开制度与透明文档</h2>
+  <p>本站不虚构编辑人员身份、不编造用户评价、不伪造实测数据。所有内容生产、评测标准与商业合作边界均在以下页面公开：</p>
+  <ul>
+    <li><a href="/about/editorial-policy/">编辑原则</a>：事实核验、资料标注与纠错更新机制。</li>
+    <li><a href="/about/testing-methodology/">评测方法</a>：晚高峰测速口径、流媒体与 AI 兼容检测标准。</li>
+    <li><a href="/about/affiliate-disclosure/">商业推广披露</a>：推广链接标记规范与客观评价隔离原则。</li>
+    <li><a href="/about/contact/">联系与纠错</a>：资料勘误、过时链接反馈渠道。</li>
+  </ul>
+</ArticleLayout>

@@ -1,0 +1,105 @@
+---
+import { getEntry } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { IPS_DB } from '../../data/routes/index';
+
+export function getStaticPaths() {
+  return IPS_DB.map((ip) => ({
+    params: { slug: ip.slug },
+    props: { ip },
+  }));
+}
+
+const { ip } = Astro.props;
+const others = IPS_DB.filter((i) => i.slug !== ip.slug);
+const docEntry = await getEntry('entity-docs', `ip-${ip.slug}`);
+const rendered = docEntry ? await docEntry.render() : null;
+const DeepContent = rendered?.Content;
+
+const baseHeadings = [
+  { depth: 2, slug: 'definition', text: '一、核心定义与 ASN 归属原理' },
+  { depth: 2, slug: 'matrix', text: '二、风控等级、解锁能力与成本对比' },
+  { depth: 2, slug: 'pros-cons', text: '三、优势与局限' },
+  { depth: 2, slug: 'airport-reality', text: '四、商业机场中的真实落地现状' },
+];
+const headings = [...baseHeadings, ...(rendered?.headings ?? [])];
+
+const faqs = [
+  { q: `${ip.name}和普通机房 IP 的根本区别是什么？`, a: ip.asnType },
+  { q: `普通机场套餐里能买到真正的${ip.name.split('（')[0]}吗？`, a: ip.airportReality },
+  { q: `${ip.name.split('（')[0]}最适合哪些业务场景？`, a: ip.bestFor },
+];
+---
+
+<ArticleLayout
+  title={`${ip.name}详解：定义、流媒体/AI 解锁与机场实务`}
+  description={ip.directAnswer}
+  category="IP 技术专题"
+  directAnswer={ip.directAnswer}
+  publishedAt="2026-12-05"
+  updatedAt={ip.lastUpdated}
+  readingTime={docEntry?.data.readingTime ?? '约 7 分钟'}
+  keywords={[ip.name, ip.enName, '原生IP和住宅IP区别', '机场IP质量']}
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '线路与协议', href: '/routes/' },
+    { label: ip.name },
+  ]}
+  headings={headings}
+  faqs={faqs}
+  relatedLinks={[
+    ...others.map((o) => ({ label: o.name, href: `/ip/${o.slug}/` })),
+    { label: 'ChatGPT / Claude / Gemini 访问指南', href: '/knowledge/ai-access-guide/' },
+    { label: 'Netflix / Disney+ 流媒体解锁指南', href: '/knowledge/streaming-guide/' },
+  ]}
+>
+  <h2 id="definition">一、核心定义与 ASN 归属原理</h2>
+  <p>在讨论海外网络访问、流媒体解锁以及 AI 与跨境电商风控时，落地 IP 的属性与传输线路同等重要。<strong>{ip.name}（{ip.enName}）</strong>的底层特征为：{ip.asnType}。</p>
+  <p>{ip.technicalPrinciple}</p>
+  <p>需要特别强调的是，“原生 vs 广播”“机房 vs 住宅（家宽）”“静态 vs 动态”属于三个不同的技术维度。很多营销话术会将这些词混为一谈，导致用户花高价买到并不匹配需求的方案。在选购任何代理服务前，先确认自己的核心痛点是“解锁地区版权库”还是“规避商业账号风控”，能避免绝大多数无效支出。</p>
+
+  <h2 id="matrix">二、风控等级、解锁能力与成本对比</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>IP 类型</th>
+          <th>流媒体解锁能力</th>
+          <th>风控触发风险</th>
+          <th>成本区间</th>
+        </tr>
+      </thead>
+      <tbody>
+        {IPS_DB.map((item) => (
+          <tr>
+            <td><strong><a href={`/ip/${item.slug}/`}>{item.name.split('（')[0]}</a></strong></td>
+            <td>{item.unlockAbility}</td>
+            <td>{item.riskControlLevel}</td>
+            <td>{item.costTier}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="pros-cons">三、优势与局限</h2>
+  <h3>主要优势</h3>
+  <ul>
+    {ip.pros.map((p) => <li>{p}</li>)}
+  </ul>
+  <h3>客观局限</h3>
+  <ul>
+    {ip.cons.map((c) => <li>{c}</li>)}
+  </ul>
+
+  <h2 id="airport-reality">四、商业机场中的真实落地现状</h2>
+  <p>{ip.airportReality}</p>
+  <p><strong>建议选型策略：</strong>{ip.bestFor}。对于绝大多数日常浏览、观看 4K 视频与常规 AI 问答的用户而言，优质机场提供的原生机房落地节点已完全够用；只有涉及跨境电商店铺隔离、TikTok 矩阵直播或极高敏感度金融账号操作时，才值得额外采购独享静态住宅/家宽 IP 并搭配链式代理使用。</p>
+
+  {DeepContent && (
+    <>
+      <hr />
+      <DeepContent />
+    </>
+  )}
+</ArticleLayout>

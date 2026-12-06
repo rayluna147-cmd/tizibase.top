@@ -1,0 +1,140 @@
+---
+import { FOOTER_LINKS, SITE_CONFIG } from '../data/site';
+---
+
+<footer class="site-footer" data-pagefind-ignore>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img
+          src="/icons/logo-wordmark-dark.svg"
+          alt="TIZI BASE 梯子基地"
+          width="220"
+          height="36"
+          loading="lazy"
+        />
+        <p class="footer-desc">
+          {SITE_CONFIG.defaultDescription}
+        </p>
+        <p class="footer-meta">
+          独立技术出版物 · 数据透明与商业推广分离 · 最近核验：{SITE_CONFIG.lastUpdated}
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>编辑与可信度</h3>
+        <ul>
+          {FOOTER_LINKS.about.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>核心知识体系</h3>
+        <ul>
+          {FOOTER_LINKS.topics.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>检索与索引</h3>
+        <ul>
+          {FOOTER_LINKS.resources.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {new Date().getFullYear()} {SITE_CONFIG.enName}｜{SITE_CONFIG.name}（tizibase.top）</span>
+      <span>本站部分外链可能包含商业推广标记（rel="sponsored"），详阅<a href="/about/affiliate-disclosure/">商业推广披露</a>。</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-8);
+    border-top: 1px solid var(--color-ink);
+    background: var(--color-surface-subtle);
+    padding-top: var(--space-7);
+    padding-bottom: 3.75rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: var(--space-6);
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .footer-desc {
+    margin-top: var(--space-4);
+    font-size: var(--text-caption);
+    color: var(--color-ink-secondary);
+    max-width: 420px;
+  }
+
+  .footer-meta {
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    color: var(--color-ink-muted);
+    margin: 0;
+  }
+
+  .footer-col h3 {
+    font-size: 0.88rem;
+    font-family: var(--font-mono);
+    letter-spacing: 0.04em;
+    margin-bottom: var(--space-3);
+    color: var(--color-ink);
+  }
+
+  .footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .footer-col a {
+    font-size: var(--text-caption);
+    color: var(--color-ink-secondary);
+  }
+
+  .footer-col a:hover {
+    color: var(--color-accent);
+  }
+
+  .footer-bottom {
+    padding-top: var(--space-4);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: var(--text-meta);
+    color: var(--color-ink-muted);
+  }
+
+  @media (max-width: 900px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

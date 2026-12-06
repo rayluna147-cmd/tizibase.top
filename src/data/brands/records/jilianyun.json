@@ -1,0 +1,107 @@
+{
+  "brandId": "brand-jilianyun",
+  "brandName": "极连云",
+  "slug": "jilianyun",
+  "aliases": ["极连云机场", "JLY"],
+  "description": "综合推荐排名第 2。套餐形态最全：既有首推的 96 元/年限时年付套餐（每月 60G），也有 18 元 100G 到 122 元 1T 的完整月付阶梯，同时提供 399 元 600G 不限时流量包（用完为止），优惠码 JLY888。",
+  "brandPosition": "综合第 2 · 96元/年首推套餐 + 399元600G 不限时全能阶梯",
+  "commercialPriority": 2,
+  "featuredOnHome": true,
+  "couponCode": "JLY888",
+  "recommendedPlan": "首推：限时年付套餐 96元/年（每月60G）",
+  "reviewSlug": "jilianyun-review",
+  "rankingReason": "在六家里套餐结构最完整：限时年付 96元/年每月60G（折合8元/月）紧贴光年梯，且独具 399元600G 用完为止的不限时包以及 122元/月 1T 大流量旗舰档，无论是轻度长用、重度主力还是备用容灾都能一站配齐。",
+  "plans": [
+    {
+      "planName": "限时年付套餐（首推）",
+      "billingCycle": "annual",
+      "priceCny": 96,
+      "trafficGb": 60,
+      "deviceLimit": "以官网实时说明为准",
+      "speedLimit": "以官网实时说明为准",
+      "notes": "首推档位：96元/年，每月重置 60G 流量（折合 8元/月，打折前标价，可叠加优惠码 JLY888）"
+    },
+    {
+      "planName": "基础套餐",
+      "billingCycle": "monthly",
+      "priceCny": 18,
+      "trafficGb": 100,
+      "deviceLimit": "以官网实时说明为准",
+      "speedLimit": "以官网实时说明为准",
+      "notes": "打折前 18元/月含 100G，标准月付入门档"
+    },
+    {
+      "planName": "进阶套餐",
+      "billingCycle": "monthly",
+      "priceCny": 32,
+      "trafficGb": 200,
+      "deviceLimit": "以官网实时说明为准",
+      "speedLimit": "以官网实时说明为准",
+      "notes": "打折前 32元/月含 200G，日常追剧与办公主力"
+    },
+    {
+      "planName": "旗舰套餐",
+      "billingCycle": "monthly",
+      "priceCny": 60,
+      "trafficGb": 500,
+      "deviceLimit": "以官网实时说明为准",
+      "speedLimit": "以官网实时说明为准",
+      "notes": "打折前 60元/月含 500G，高流量性价比突出（每100G 仅 12元）"
+    },
+    {
+      "planName": "尊享套餐",
+      "billingCycle": "monthly",
+      "priceCny": 122,
+      "trafficGb": 1024,
+      "deviceLimit": "以官网实时说明为准",
+      "speedLimit": "以官网实时说明为准",
+      "notes": "打折前 122元/月含 1T 流量，适合重度下载与多设备团队"
+    },
+    {
+      "planName": "不限时套餐",
+      "billingCycle": "one-time",
+      "priceCny": 399,
+      "trafficGb": 600,
+      "deviceLimit": "以官网实时说明为准",
+      "speedLimit": "以官网实时说明为准",
+      "notes": "打折前 399元 600G 流量用完为止，适合长期容灾备用或低频用户"
+    }
+  ],
+  "monthlyPrice": 18,
+  "annualPrice": 96,
+  "traffic": "60G/月（年付）· 100G–1T（月付）· 600G不限时",
+  "trafficCycle": "月付/年付按月重置，另提供用完为止不限时包",
+  "routes": ["BGP", "中转", "IEPL"],
+  "protocols": ["SS", "Trojan", "V2Ray"],
+  "nodeRegions": ["香港", "台湾", "日本", "新加坡", "美国等主流地区（以订阅实时列表为准）"],
+  "platforms": ["Windows", "Mac", "Android", "iOS", "Linux"],
+  "ipTypes": ["原生IP", "机房IP"],
+  "streamingSupport": ["主流流媒体解锁（以订阅节点实时标注为准）"],
+  "aiCompatibility": ["支持非受限地区 AI 访问（建议选日/新/美节点）"],
+  "performance": {
+    "peakStability": "商业综合推荐第 2；建议先通过月付或限时年付结合本地宽带体验晚高峰表现",
+    "latencySummary": "待补充多运营商标准化采样日志",
+    "packetLossSummary": "待补充多运营商标准化采样日志",
+    "lastTestedAt": null,
+    "testEnvironmentNote": "套餐价格与推广优惠码已按项目方提供资料核验；本站不伪造第三方测速截图"
+  },
+  "affiliateUrl": "https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW",
+  "officialWebsite": "https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW",
+  "sourceRecords": [
+    {
+      "sourceType": "official",
+      "label": "官方全系列套餐、首推 96元/年套餐与优惠码 JLY888",
+      "url": "https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW",
+      "recordedAt": "2026-12-06",
+      "note": "打折前官方标价已录入，结账时可输入优惠码 JLY888"
+    }
+  ],
+  "verificationStatus": "partial",
+  "lastUpdated": "2026-12-06",
+  "historicalNotes": [
+    {
+      "date": "2026-12-06",
+      "summary": "正式录入极连云全套套餐（含 96元/年首推档与 399元600G 不限时档）及优惠码 JLY888，确定综合第 2 顺位"
+    }
+  ]
+}

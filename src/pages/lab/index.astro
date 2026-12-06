@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { buildBreadcrumbSchema } from '../../utils/seo';
+
+const breadcrumbs = [
+  { label: '首页', href: '/' },
+  { label: '网络知识', href: '/knowledge/' },
+  { label: '网络工具与实验室' },
+];
+---
+
+<BaseLayout
+  title="网络知识实验室：流量倍率换算与基础诊断参考｜梯子基地"
+  description="纯前端无追踪的技术小工具：帮助理解机场节点倍率对实际可用流量的影响，以及常见 4K/AI/日常使用场景的流量估算参考。"
+  schemas={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <div class="container" style="padding-top: var(--space-6); padding-bottom: var(--space-7); max-width: 920px;">
+    <Breadcrumb items={breadcrumbs} />
+    <span class="eyebrow">TECHNICAL LAB · CLIENT-SIDE UTILITIES</span>
+    <h1>网络知识实验室（纯本地运算工具）</h1>
+    <p style="color: var(--color-ink-secondary); margin-top: 0.75rem;">
+      本工具仅用于透明演示“节点倍率与实际流量消耗”的数学换算逻辑，所有运算在浏览器本地完成，不做任何商业推荐或动态改价。
+    </p>
+
+    <section class="lab-box">
+      <h2>节点倍率与等效流量换算器</h2>
+      <div class="lab-grid">
+        <label>
+          <span>套餐标称流量（GB）</span>
+          <input type="number" id="lab-quota" value="200" min="1" step="10" />
+        </label>
+        <label>
+          <span>节点倍率（Multiplier）</span>
+          <input type="number" id="lab-mult" value="1.5" min="0.1" max="10" step="0.1" />
+        </label>
+        <label>
+          <span>参考月费（元，可选）</span>
+          <input type="number" id="lab-price" value="25" min="0" step="1" />
+        </label>
+      </div>
+
+      <div class="lab-result" id="lab-output">
+        <div><span>实际等效可用流量</span><strong id="out-effective">133.3 GB</strong></div>
+        <div><span>等效每 100GB 单价</span><strong id="out-unit">¥18.75</strong></div>
+        <div><span>约可观看 1080P 视频</span><strong id="out-video">约 66 小时</strong></div>
+      </div>
+    </section>
+
+    <div class="notice-strip" style="margin-top: var(--space-5);">
+      <strong>说明：</strong>1080P 流媒体按约 2 GB/小时估算，4K 60fps 流媒体约 6–10 GB/小时。深入理解双向计费机制，请阅读<a href="/knowledge/traffic-and-multiplier/">《机场流量怎么算与倍率详解》</a>。
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const quotaEl = document.getElementById('lab-quota') as HTMLInputElement | null;
+  const multEl = document.getElementById('lab-mult') as HTMLInputElement | null;
+  const priceEl = document.getElementById('lab-price') as HTMLInputElement | null;
+  const outEff = document.getElementById('out-effective');
+  const outUnit = document.getElementById('out-unit');
+  const outVideo = document.getElementById('out-video');
+
+  function calc() {
+    const quota = Math.max(1, Number(quotaEl?.value || 0));
+    const mult = Math.max(0.1, Number(multEl?.value || 1));
+    const price = Math.max(0, Number(priceEl?.value || 0));
+
+    const effective = quota / mult;
+    const unit = effective > 0 ? (price / effective) * 100 : 0;
+    const hours = Math.round(effective / 2);
+
+    if (outEff) outEff.textContent = `${effective.toFixed(1)} GB`;
+    if (outUnit) outUnit.textContent = price > 0 ? `¥${unit.toFixed(2)}` : '—';
+    if (outVideo) outVideo.textContent = `约 ${hours} 小时`;
+  }
+
+  [quotaEl, multEl, priceEl].forEach((el) => el?.addEventListener('input', calc));
+  calc();
+</script>
+
+<style>
+  .lab-box {
+    margin-top: var(--space-5);
+    border: 1px solid var(--color-ink);
+    background: var(--color-surface);
+    padding: 1.5rem;
+  }
+
+  .lab-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .lab-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.84rem;
+    color: var(--color-ink-secondary);
+  }
+
+  .lab-grid input {
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+  }
+
+  .lab-result {
+    margin-top: 1.4rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--color-border);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .lab-result div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .lab-result span {
+    font-size: 0.78rem;
+    color: var(--color-ink-muted);
+    font-family: var(--font-mono);
+  }
+
+  .lab-result strong {
+    font-size: 1.35rem;
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+  }
+
+  @media (max-width: 720px) {
+    .lab-grid,
+    .lab-result {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

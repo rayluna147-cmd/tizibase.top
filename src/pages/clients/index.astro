@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { CLIENTS_DB } from '../../data/clients/index';
+import { buildBreadcrumbSchema, buildCollectionPageSchema, buildCanonical } from '../../utils/seo';
+
+const breadcrumbs = [
+  { label: '首页', href: '/' },
+  { label: '客户端教程' },
+];
+
+const osFilters = ['全部', 'Windows', 'Mac', 'Android', 'iOS', 'Linux'];
+---
+
+<BaseLayout
+  title="代理客户端实体百科与全平台下载指南｜梯子基地"
+  description="核验官方地址与维护状态的代理客户端知识库：涵盖 Clash Verge Rev、Clash Meta (Mihomo)、已停更 Clash for Windows、Shadowrocket 小火箭、Quantumult X、Stash、v2rayN、v2rayNG 与 sing-box。"
+  schemas={[
+    buildBreadcrumbSchema(breadcrumbs),
+    buildCollectionPageSchema('代理客户端百科', '全平台代理客户端实体资料库', buildCanonical('/clients/')),
+  ]}
+>
+  <div class="container" style="padding-top: var(--space-6); padding-bottom: var(--space-7);">
+    <Breadcrumb items={breadcrumbs} />
+    <span class="eyebrow">CLIENT ENTITY ENCYCLOPEDIA</span>
+    <h1>代理客户端百科与分类索引</h1>
+    <p style="max-width: 780px; color: var(--color-ink-secondary); margin-top: 0.75rem;">
+      所有客户端条目均核验官方仓库/商店地址并明确区分<strong>底层内核</strong>与<strong>图形客户端</strong>。历史停更项目（如 Clash for Windows）已标注归档状态并提供安全平替方案。
+    </p>
+
+    <div class="filter-bar" data-pagefind-ignore style="margin-top: var(--space-5);">
+      <span style="font-family:var(--font-mono); font-size:0.8rem; color:var(--color-ink-muted);">按操作系统筛选：</span>
+      {osFilters.map((os, i) => (
+        <button type="button" class:list={['filter-btn', { active: i === 0 }]} data-os-filter={os}>
+          {os}
+        </button>
+      ))}
+    </div>
+
+    <div class="editorial-grid cols-2" id="clients-grid">
+      {CLIENTS_DB.map((client) => (
+        <article class="editorial-cell client-card" data-platforms={client.platforms.join(',')}>
+          <div class="meta-row" style="justify-content: space-between;">
+            <span class:list={['tag', { 'tag-accent': client.maintenanceStatus === '活跃维护' }]}>
+              {client.maintenanceStatus}
+            </span>
+            <span>{client.category}</span>
+          </div>
+          <h3><a href={`/clients/${client.slug}/`}>{client.name}</a></h3>
+          <p>{client.positioning}</p>
+          <div class="meta-row" style="margin-top:auto; padding-top:0.5rem;">
+            <span>系统：{client.platforms.join(' / ')}</span>
+            <span>·</span>
+            <span>{client.pricing}</span>
+          </div>
+          <div style="margin-top:0.5rem;">
+            <a href={`/clients/${client.slug}/`} class="section-more">阅读完整百科与配置教程 →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-os-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('.client-card');
+
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const os = btn.dataset.osFilter || '全部';
+      btns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      cards.forEach((card) => {
+        const plats = (card.dataset.platforms || '').split(',');
+        card.style.display = os === '全部' || plats.includes(os) ? '' : 'none';
+      });
+    });
+  });
+</script>

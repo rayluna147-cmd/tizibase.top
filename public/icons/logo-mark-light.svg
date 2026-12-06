@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" fill="none" role="img" aria-label="TIZI BASE Light Logo">
+  <rect x="1" y="1" width="38" height="38" stroke="#F7F7F5" stroke-width="1.5"/>
+  <path d="M6.5 11H19.5V13.6H14.4V29H11.6V13.6H6.5V11Z" fill="#F7F7F5"/>
+  <path d="M21.5 11H28.6C31.2 11 32.8 12.4 32.8 14.6C32.8 16.2 31.9 17.4 30.5 18C32.3 18.6 33.4 20 33.4 22C33.4 24.6 31.5 26.2 28.5 26.2H21.5V11ZM24.3 17.2H27.9C29.3 17.2 30.1 16.5 30.1 15.2C30.1 14 29.3 13.3 27.9 13.3H24.3V17.2ZM24.3 23.9H28.2C29.7 23.9 30.5 23.1 30.5 21.8C30.5 20.4 29.7 19.6 28.2 19.6H24.3V23.9Z" fill="#F7F7F5"/>
+  <rect x="21.5" y="28.2" width="11.9" height="2" fill="#8B7866"/>
+</svg>

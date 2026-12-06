@@ -1,0 +1,32 @@
+---
+import { getEntry } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+const entry = await getEntry('articles', 'ladder-recommend');
+if (!entry) throw new Error('Missing ladder-recommend article');
+const { Content, headings } = await entry.render();
+---
+
+<ArticleLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  category={entry.data.category}
+  directAnswer={entry.data.directAnswer}
+  publishedAt={entry.data.publishedAt}
+  updatedAt={entry.data.updatedAt}
+  readingTime={entry.data.readingTime}
+  keywords={entry.data.keywords}
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '机场推荐', href: '/airport/' },
+    { label: '梯子推荐' },
+  ]}
+  headings={headings}
+  faqs={entry.data.faqs}
+  relatedLinks={entry.data.relatedLinks}
+  references={entry.data.references}
+  verificationNote={entry.data.verificationNote}
+  schemaType={entry.data.schemaType}
+>
+  <Content />
+</ArticleLayout>

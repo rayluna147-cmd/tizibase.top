@@ -1,0 +1,98 @@
+{
+  "brandId": "brand-kuaili",
+  "brandName": "快狸",
+  "slug": "kuaili",
+  "aliases": ["快狸机场", "KL"],
+  "description": "综合推荐排名第 3。以 15 元/月 50G 的极低月付入门门槛切入，中间主力档“灵狸”35 元 250G 性价比亮眼，并向上覆盖至 180 元/月 1T“天狸”重度档，优惠码 kl888。",
+  "brandPosition": "综合第 3 · 15元低门槛月付 + 35元250G 灵狸中档亮点",
+  "commercialPriority": 3,
+  "featuredOnHome": true,
+  "couponCode": "kl888",
+  "recommendedPlan": "主力关注：灵狸 35元/月（250G）或基础 15元/月（50G）",
+  "reviewSlug": "kuaili-review",
+  "rankingReason": "月付起售价仅 15元（50G），适合不想一次掏年费的轻度尝鲜用户；中档“灵狸”做到 35元 250G（折合每 100G 仅 14元），在 30–40 元档位里流量给得非常大方，但缺少前两名那种百元内年付小包，因此位列第 3。",
+  "plans": [
+    {
+      "planName": "基础套餐",
+      "billingCycle": "monthly",
+      "priceCny": 15,
+      "trafficGb": 50,
+      "deviceLimit": "以官网实时说明为准",
+      "speedLimit": "以官网实时说明为准",
+      "notes": "打折前 15元/月含 50G，轻度月付尝鲜入门"
+    },
+    {
+      "planName": "小狸",
+      "billingCycle": "monthly",
+      "priceCny": 22,
+      "trafficGb": 100,
+      "deviceLimit": "以官网实时说明为准",
+      "speedLimit": "以官网实时说明为准",
+      "notes": "打折前 22元/月含 100G，日常网页与轻度视频"
+    },
+    {
+      "planName": "灵狸",
+      "billingCycle": "monthly",
+      "priceCny": 35,
+      "trafficGb": 250,
+      "deviceLimit": "以官网实时说明为准",
+      "speedLimit": "以官网实时说明为准",
+      "notes": "打折前 35元/月含 250G，快狸系列综合单价最甜的中坚主力档"
+    },
+    {
+      "planName": "夜狸",
+      "billingCycle": "monthly",
+      "priceCny": 95,
+      "trafficGb": 500,
+      "deviceLimit": "以官网实时说明为准",
+      "speedLimit": "以官网实时说明为准",
+      "notes": "打折前 95元/月含 500G，高频 4K 与开发者大流量档"
+    },
+    {
+      "planName": "天狸",
+      "billingCycle": "monthly",
+      "priceCny": 180,
+      "trafficGb": 1024,
+      "deviceLimit": "以官网实时说明为准",
+      "speedLimit": "以官网实时说明为准",
+      "notes": "打折前 180元/月含 1T 流量，重度多设备旗舰档"
+    }
+  ],
+  "monthlyPrice": 15,
+  "annualPrice": null,
+  "traffic": "50G–1T/月（五档月付梯度）",
+  "trafficCycle": "按月重置",
+  "routes": ["BGP", "中转"],
+  "protocols": ["SS", "Trojan", "V2Ray"],
+  "nodeRegions": ["香港", "台湾", "日本", "新加坡", "美国等主流地区（以订阅实时列表为准）"],
+  "platforms": ["Windows", "Mac", "Android", "iOS", "Linux"],
+  "ipTypes": ["原生IP", "机房IP"],
+  "streamingSupport": ["主流流媒体解锁（以订阅节点实时标注为准）"],
+  "aiCompatibility": ["支持非受限地区 AI 访问（建议选日/新/美节点）"],
+  "performance": {
+    "peakStability": "商业综合推荐第 3；建议首月按 15元或 22元档位实测晚高峰本地适配度",
+    "latencySummary": "待补充多运营商标准化采样日志",
+    "packetLossSummary": "待补充多运营商标准化采样日志",
+    "lastTestedAt": null,
+    "testEnvironmentNote": "套餐价格与推广优惠码已按项目方提供资料核验；本站不伪造第三方测速截图"
+  },
+  "affiliateUrl": "https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY",
+  "officialWebsite": "https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY",
+  "sourceRecords": [
+    {
+      "sourceType": "official",
+      "label": "官方五档套餐价格与优惠码 kl888",
+      "url": "https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY",
+      "recordedAt": "2026-12-06",
+      "note": "打折前官方标价已录入，结账时可输入优惠码 kl888"
+    }
+  ],
+  "verificationStatus": "partial",
+  "lastUpdated": "2026-12-06",
+  "historicalNotes": [
+    {
+      "date": "2026-12-06",
+      "summary": "正式录入快狸五档套餐及优惠码 kl888，确定综合第 3 顺位"
+    }
+  ]
+}

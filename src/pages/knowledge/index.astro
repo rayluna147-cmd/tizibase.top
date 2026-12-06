@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { PLATFORMS_DB } from '../../data/platforms/index';
+import { buildBreadcrumbSchema, buildCollectionPageSchema, buildCanonical } from '../../utils/seo';
+
+const entries = (await getCollection('knowledge', ({ data }) => !data.draft)).sort((a, b) =>
+  b.data.updatedAt.localeCompare(a.data.updatedAt)
+);
+
+const breadcrumbs = [
+  { label: '首页', href: '/' },
+  { label: '网络知识' },
+];
+---
+
+<BaseLayout
+  title="网络知识库：订阅、倍率、DNS、TUN、AI 与流媒体｜梯子基地"
+  description="中文网络知识库：系统讲解机场订阅链接、流量倍率、延迟丢包、DNS 污染与 Fake-IP、TUN 与系统代理、ChatGPT/Claude/Gemini 访问、Netflix 流媒体解锁与五端设备教程。"
+  schemas={[
+    buildBreadcrumbSchema(breadcrumbs),
+    buildCollectionPageSchema('网络知识库', '网络代理技术与应用知识库', buildCanonical('/knowledge/')),
+  ]}
+>
+  <div class="container" style="padding-top: var(--space-6); padding-bottom: var(--space-7);">
+    <Breadcrumb items={breadcrumbs} />
+    <span class="eyebrow">NETWORK KNOWLEDGE BASE</span>
+    <h1>网络知识与设备教程中心</h1>
+    <p style="max-width: 760px; color: var(--color-ink-secondary); margin-top: 0.75rem;">
+      从订阅机制、流量与倍率、延迟丢包、DNS 与 TUN 模式，到 ChatGPT/Claude/Gemini 与流媒体应用及五大操作系统教程。
+    </p>
+
+    <div class="filter-bar" style="margin-top: var(--space-5);">
+      <span style="font-family:var(--font-mono); font-size:0.8rem; color:var(--color-ink-muted);">系统教程直达：</span>
+      {PLATFORMS_DB.map((p) => (
+        <a href={`/platform/${p.slug}/`} class="filter-btn">{p.name} 教程</a>
+      ))}
+      <a href="/troubleshooting/" class="filter-btn">故障排查</a>
+      <a href="/faq/" class="filter-btn">新手 FAQ</a>
+    </div>
+
+    <div class="editorial-grid cols-2" style="margin-top: var(--space-4);">
+      {entries.map((entry) => (
+        <article class="editorial-cell">
+          <div class="meta-row">
+            <span class="tag">{entry.data.category}</span>
+            <span>更新：{entry.data.updatedAt}</span>
+          </div>
+          <h3><a href={`/knowledge/${entry.slug}/`}>{entry.data.title}</a></h3>
+          <p>{entry.data.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

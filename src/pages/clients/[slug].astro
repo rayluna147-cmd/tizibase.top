@@ -1,0 +1,130 @@
+---
+import { getEntry } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { CLIENTS_DB } from '../../data/clients/index';
+
+export function getStaticPaths() {
+  return CLIENTS_DB.map((client) => ({
+    params: { slug: client.slug },
+    props: { client },
+  }));
+}
+
+const { client } = Astro.props;
+const docEntry = await getEntry('entity-docs', `clients-${client.slug}`);
+const rendered = docEntry ? await docEntry.render() : null;
+const DeepContent = rendered?.Content;
+
+const baseHeadings = [
+  { depth: 2, slug: 'entity-specs', text: '一、客户端实体档案与官方渠道' },
+  { depth: 2, slug: 'features', text: '二、核心功能与协议兼容性' },
+  { depth: 2, slug: 'install', text: '三、安全安装步骤' },
+  { depth: 2, slug: 'usage', text: '四、订阅导入与日常使用说明' },
+  { depth: 2, slug: 'troubleshooting', text: '五、常见故障与排查方案' },
+  { depth: 2, slug: 'alternatives', text: '六、同类替代软件推荐' },
+];
+const headings = [...baseHeadings, ...(rendered?.headings ?? [])];
+---
+
+<ArticleLayout
+  title={`${client.name} 完整百科：官方地址、维护状态与配置教程`}
+  description={client.positioning}
+  category="客户端百科"
+  directAnswer={client.positioning}
+  publishedAt="2026-12-05"
+  updatedAt={client.lastUpdated}
+  readingTime={docEntry?.data.readingTime ?? '约 8 分钟'}
+  keywords={[client.name, ...client.aliases, '代理客户端', '订阅教程']}
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '客户端教程', href: '/clients/' },
+    { label: client.name },
+  ]}
+  headings={headings}
+  faqs={client.faqs}
+  verificationNote={`当前维护状态：${client.maintenanceStatus}。${client.officialUrlNote}。`}
+  relatedLinks={[
+    ...client.alternatives.map((a) => ({ label: `替代参考：${a.name}`, href: `/clients/${a.slug}/` })),
+    { label: '机场订阅链接使用与兼容性指南', href: '/knowledge/subscription-guide/' },
+    { label: 'TUN 模式与系统代理对比', href: '/knowledge/tun-vs-system-proxy/' },
+  ]}
+  references={[
+    { title: `${client.name} 官方项目 / 商店地址`, url: client.officialUrl, note: client.officialUrlNote },
+  ]}
+>
+  <h2 id="entity-specs">一、客户端实体档案与官方渠道</h2>
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        <tr><th>正式名称 / 别名</th><td>{client.name}（{client.aliases.join('、')}）</td></tr>
+        <tr><th>实体类型</th><td>{client.category}</td></tr>
+        <tr><th>维护状态</th><td><strong>{client.maintenanceStatus}</strong></td></tr>
+        <tr><th>支持操作系统</th><td>{client.platforms.join('、')}</td></tr>
+        <tr><th>授权与费用</th><td>{client.pricing}</td></tr>
+        <tr>
+          <th>核验官方地址</th>
+          <td>
+            <a href={client.officialUrl} target="_blank" rel="noopener noreferrer">{client.officialUrl}</a>
+            <div style="font-size:0.8rem; color:var(--color-ink-muted); margin-top:0.2rem;">{client.officialUrlNote}</div>
+          </td>
+        </tr>
+        <tr><th>配置方式</th><td>{client.configMethod}</td></tr>
+        <tr><th>订阅兼容性</th><td>{client.subscriptionCompatibility}</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="features">二、核心功能与协议兼容性</h2>
+  <h3>核心能力</h3>
+  <ul>
+    {client.coreFeatures.map((f) => <li>{f}</li>)}
+  </ul>
+  <h3>兼容协议</h3>
+  <p>{client.protocols.join(' / ')}</p>
+
+  <h2 id="install">三、安全安装步骤</h2>
+  <ol>
+    {client.installSteps.map((step) => <li>{step}</li>)}
+  </ol>
+
+  <h2 id="usage">四、订阅导入与日常使用说明</h2>
+  <ol>
+    {client.usageSteps.map((step) => <li>{step}</li>)}
+  </ol>
+
+  <h2 id="troubleshooting">五、常见故障与排查方案</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:36%;">常见异常现象</th>
+          <th>排查与解决建议</th>
+        </tr>
+      </thead>
+      <tbody>
+        {client.troubleshooting.map((t) => (
+          <tr>
+            <td><strong>{t.issue}</strong></td>
+            <td>{t.solution}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="alternatives">六、同类替代软件推荐</h2>
+  <ul>
+    {client.alternatives.map((alt) => (
+      <li>
+        <strong><a href={`/clients/${alt.slug}/`}>{alt.name}</a></strong>：{alt.reason}
+      </li>
+    ))}
+  </ul>
+
+  {DeepContent && (
+    <>
+      <hr />
+      <DeepContent />
+    </>
+  )}
+</ArticleLayout>

@@ -1,0 +1,98 @@
+{
+  "brandId": "brand-kexinyun",
+  "brandName": "可信云",
+  "slug": "kexinyun",
+  "aliases": ["可信云机场", "KXY"],
+  "description": "综合推荐排名第 6。提供 15 元/月 60G 月付小包起售，向上完整覆盖 25 元 150G、50 元 300G、100 元 600G 直至 200 元 1.2T 旗舰档，优惠码 kxy80。",
+  "brandPosition": "综合第 6 · 15元60G 小包到 200元1.2T 线性大流量阶梯",
+  "commercialPriority": 6,
+  "featuredOnHome": true,
+  "couponCode": "kxy80",
+  "recommendedPlan": "入门关注：月付小包 15元/月（60G）或基础版 25元/月（150G）",
+  "reviewSlug": "kexinyun-review",
+  "rankingReason": "套餐定价非常工整（基础版起每 150G 对应 25 元，旗舰版达 1.2T），25元 150G 单价不差；但缺少光年梯/极连云的超低价年付小包和不限时流量包，综合推荐序列排在第 6 位，更适合明确需要 150G–1.2T 规整月付配额的用户对比参考。",
+  "plans": [
+    {
+      "planName": "月付小包",
+      "billingCycle": "monthly",
+      "priceCny": 15,
+      "trafficGb": 60,
+      "deviceLimit": "以官网实时说明为准",
+      "speedLimit": "以官网实时说明为准",
+      "notes": "打折前 15元/月含 60G，比同价位 50G 略多 10G，适合轻度试用"
+    },
+    {
+      "planName": "基础版",
+      "billingCycle": "monthly",
+      "priceCny": 25,
+      "trafficGb": 150,
+      "deviceLimit": "以官网实时说明为准",
+      "speedLimit": "以官网实时说明为准",
+      "notes": "打折前 25元/月含 150G（折合每 100G 约 16.7元），可信云核心主力档"
+    },
+    {
+      "planName": "标准版",
+      "billingCycle": "monthly",
+      "priceCny": 50,
+      "trafficGb": 300,
+      "deviceLimit": "以官网实时说明为准",
+      "speedLimit": "以官网实时说明为准",
+      "notes": "打折前 50元/月含 300G，适合中重度观影与多端"
+    },
+    {
+      "planName": "专业版",
+      "billingCycle": "monthly",
+      "priceCny": 100,
+      "trafficGb": 600,
+      "deviceLimit": "以官网实时说明为准",
+      "speedLimit": "以官网实时说明为准",
+      "notes": "打折前 100元/月含 600G，高频 4K 与重度下载"
+    },
+    {
+      "planName": "旗舰版",
+      "billingCycle": "monthly",
+      "priceCny": 200,
+      "trafficGb": 1228,
+      "deviceLimit": "以官网实时说明为准",
+      "speedLimit": "以官网实时说明为准",
+      "notes": "打折前 200元/月含 1.2T 流量，六家里单档月付配额上限最高之一"
+    }
+  ],
+  "monthlyPrice": 15,
+  "annualPrice": null,
+  "traffic": "60G–1.2T/月（五档月付梯度）",
+  "trafficCycle": "按月重置",
+  "routes": ["BGP", "中转"],
+  "protocols": ["SS", "Trojan", "V2Ray"],
+  "nodeRegions": ["香港", "台湾", "日本", "新加坡", "美国等主流地区（以订阅实时列表为准）"],
+  "platforms": ["Windows", "Mac", "Android", "iOS", "Linux"],
+  "ipTypes": ["原生IP", "机房IP"],
+  "streamingSupport": ["主流流媒体解锁（以订阅节点实时标注为准）"],
+  "aiCompatibility": ["支持非受限地区 AI 访问（建议选日/新/美节点）"],
+  "performance": {
+    "peakStability": "商业综合推荐第 6；建议先以 15元 60G 月付小包实测本地晚高峰表现",
+    "latencySummary": "待补充多运营商标准化采样日志",
+    "packetLossSummary": "待补充多运营商标准化采样日志",
+    "lastTestedAt": null,
+    "testEnvironmentNote": "五档月付价格与优惠码 kxy80 已按项目方提供资料核验；本站不伪造第三方测速截图"
+  },
+  "affiliateUrl": "https://everett7623.kosingaff.com//#/?code=4PQnpXx6",
+  "officialWebsite": "https://everett7623.kosingaff.com//#/?code=4PQnpXx6",
+  "sourceRecords": [
+    {
+      "sourceType": "official",
+      "label": "官方五档月付套餐价格与优惠码 kxy80",
+      "url": "https://everett7623.kosingaff.com//#/?code=4PQnpXx6",
+      "recordedAt": "2026-12-06",
+      "note": "打折前官方标价已录入，结账时可输入优惠码 kxy80"
+    }
+  ],
+  "verificationStatus": "partial",
+  "lastUpdated": "2026-12-06",
+  "historicalNotes": [
+    {
+      "date": "2026-12-06",
+      "summary": "正式录入可信云五档套餐（含 1.2T 旗舰版）及优惠码 kxy80，确定综合第 6 顺位"
+    }
+  ]
+}

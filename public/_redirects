@@ -1,0 +1,6 @@
+# 常见拼写或历史别名 301 重定向（Cloudflare Pages）
+/platform/liunx/ /platform/linux/ 301
+/platform/liunx /platform/linux/ 301
+/clients/mihomo/ /clients/clash-meta/ 301
+/clients/cfw/ /clients/clash-for-windows/ 301
+/clients/xiaohuojian/ /clients/shadowrocket/ 301

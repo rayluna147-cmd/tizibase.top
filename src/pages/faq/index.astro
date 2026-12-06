@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import { buildBreadcrumbSchema, buildFaqSchema } from '../../utils/seo';
+
+const breadcrumbs = [
+  { label: '首页', href: '/' },
+  { label: '新手常见问题 FAQ' },
+];
+
+const faqs = [
+  {
+    q: '什么是“机场”？它和传统 VPN 有什么区别？',
+    a: '中文语境中的“机场”指提供 Shadowsocks、V2Ray、Trojan、Hysteria2 等现代代理协议节点的商业服务商（因早期 Shadowsocks 图标为纸飞机而得名）。相比传统全局加密通道 VPN，机场配合 Clash/Shadowrocket/sing-box 客户端可实现精细的国内外分流，连接海外的同时不影响国内网站速度。',
+  },
+  {
+    q: '新手第一次购买机场，第一步应该做什么？',
+    a: '按三步进行：① 根据设备系统安装正规官方客户端（Windows/Mac 用 Clash Verge Rev，iOS 用 Shadowrocket，Android 用 v2rayNG）；② 优先选择支持月付的小额套餐，避免一上来买大额年付；③ 复制机场订阅链接导入客户端并保持“规则模式（Rule）”运行。',
+  },
+  {
+    q: '什么是机场订阅链接？泄露了怎么办？',
+    a: '订阅链接是一串包含鉴权 Token 的 URL，客户端通过访问该地址自动拉取全部节点配置与更新。它等同于账号密码，切勿公开分享；若不慎泄露，请立即在机场后台执行“重置订阅链接”。',
+  },
+  {
+    q: '什么是节点倍率（0.1x / 1x / 2x）？流量是怎么计算的？',
+    a: '机场通常按上传与下载双向总流量计费，并在每条节点上标注倍率。实际扣除流量 = 消耗流量 × 节点倍率。例如在 2x 专线节点下载 1GB 文件，将扣除 2GB 套餐流量；在 0.1x 下载节点则仅扣除 0.1GB。',
+  },
+  {
+    q: '为什么机场要设置“审计规则”（屏蔽 BT、垃圾邮件等）？',
+    a: '商业机场的海外落地机房受限于当地法律与上游 IDC 版权投诉（DMCA）政策，若单个用户使用节点进行 BT/P2P 盗版下载或发送垃圾邮件，会导致整个机房 IP 被封停。因此正规机场都会在服务端配置审计规则屏蔽 P2P/BT 与高危端口。',
+  },
+  {
+    q: 'Clash for Windows 还能下载使用吗？',
+    a: '不能再通过官方渠道获取。Clash for Windows 原作者已于 2023 年 11 月永久停更并删除 GitHub 仓库，目前网络上自称“CFW 官网最新版”的下载站均非官方。请直接迁移至活跃维护的开源客户端 Clash Verge Rev 或 v2rayN。',
+  },
+  {
+    q: '为什么节点测速延迟很低，但打开网页还是转圈？',
+    a: '客户端显示的延迟很多时候仅代表本地到入口机的握手耗时，若遇 DNS 污染、本机系统时间偏差过大（影响 VMess）、残留代理端口冲突或落地机拥堵，仍会出现打不开网页的情况。详见本站《客户端连接失败与断流排查手册》。',
+  },
+  {
+    q: '中转机场、BGP 机场、IPLC/IEPL 专线机场怎么选？',
+    a: '预算极有限或仅作应急备用可看直连；日常看 4K 视频、刷网页与使用 AI 工具首选综合性价比最高的 BGP 中转；对晚高峰稳定性、低延迟游戏与跨国会议有刚需则优先考虑 IEPL/IPLC 专线。',
+  },
+];
+---
+
+<BaseLayout
+  title="新手梯子入门与机场常见问题 FAQ｜梯子基地"
+  description="系统解答中文新手最常遇到的机场与网络代理问题：机场与VPN区别、订阅链接、流量倍率、审计规则、CFW停更替代、延迟与断流排查。"
+  schemas={[buildBreadcrumbSchema(breadcrumbs), buildFaqSchema(faqs)!]}
+>
+  <div class="container" style="padding-top: var(--space-6); padding-bottom: var(--space-7); max-width: 880px;">
+    <Breadcrumb items={breadcrumbs} />
+    <span class="eyebrow">FREQUENTLY ASKED QUESTIONS</span>
+    <h1>新手入门与机场常见问题 FAQ</h1>
+    <p style="color: var(--color-ink-secondary); margin-top: 0.75rem;">
+      如果你刚接触代理网络与机场订阅，以下 8 个核心问题可帮你快速建立准确概念，并直达对应深度专题。
+    </p>
+
+    <FaqAccordion faqs={faqs} title="高频核心问答" />
+
+    <div class="editorial-grid cols-2" style="margin-top: var(--space-6);">
+      <div class="editorial-cell">
+        <h3><a href="/airport/selection-guide/">下一步：机场怎么选四步决策指南 →</a></h3>
+        <p>掌握需求评估、线路验证、月付试错与主备容灾方法。</p>
+      </div>
+      <div class="editorial-cell">
+        <h3><a href="/troubleshooting/connection-failure/">遇到问题：客户端连接失败排查手册 →</a></h3>
+        <p>按步骤排查订阅超时、有延迟打不开网页与端口冲突。</p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

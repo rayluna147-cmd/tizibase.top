@@ -1,0 +1,94 @@
+---
+import { getEntry } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { PROTOCOLS_DB } from '../../data/protocols/index';
+
+export function getStaticPaths() {
+  return PROTOCOLS_DB.map((proto) => ({
+    params: { slug: proto.slug },
+    props: { proto },
+  }));
+}
+
+const { proto } = Astro.props;
+const others = PROTOCOLS_DB.filter((p) => p.slug !== proto.slug);
+const docEntry = await getEntry('entity-docs', `protocol-${proto.slug}`);
+const rendered = docEntry ? await docEntry.render() : null;
+const DeepContent = rendered?.Content;
+
+const baseHeadings = [
+  { depth: 2, slug: 'overview', text: '一、协议定位与加密机制' },
+  { depth: 2, slug: 'specs', text: '二、核心技术参数速查' },
+  { depth: 2, slug: 'pros-cons', text: '三、优势与客观局限' },
+  { depth: 2, slug: 'airport-clients', text: '四、商业机场应用现状与客户端支持' },
+];
+const headings = [...baseHeadings, ...(rendered?.headings ?? [])];
+
+const faqs = [
+  { q: `${proto.name} 目前还适合作为主力协议吗？`, a: `当前状态为「${proto.status}」。${proto.typicalUseCase}` },
+  { q: `哪些主流客户端支持 ${proto.name}？`, a: `支持情况包括：${proto.clientSupport.join('、')}。` },
+];
+---
+
+<ArticleLayout
+  title={`${proto.name}（${proto.fullName}）协议百科：原理、优缺点与客户端兼容`}
+  description={proto.directAnswer}
+  category="协议百科"
+  directAnswer={proto.directAnswer}
+  publishedAt="2026-12-05"
+  updatedAt={proto.lastUpdated}
+  readingTime={docEntry?.data.readingTime ?? '约 7 分钟'}
+  keywords={[proto.name, proto.fullName, '代理协议', '机场协议区别']}
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '线路与协议', href: '/routes/' },
+    { label: '协议对比', href: '/protocol/compare/' },
+    { label: proto.name },
+  ]}
+  headings={headings}
+  faqs={faqs}
+  relatedLinks={[
+    { label: '五大代理协议横向对比总表', href: '/protocol/compare/' },
+    ...others.map((o) => ({ label: `${o.name}（${o.fullName}）`, href: `/protocol/${o.slug}/` })),
+  ]}
+>
+  <h2 id="overview">一、协议定位与加密机制</h2>
+  <p><strong>{proto.name}（{proto.fullName}）</strong>属于<strong>{proto.entityType}</strong>，当前在中文代理与机场生态中的状态为<strong>{proto.status}</strong>。</p>
+  <p><strong>加密与认证机制：</strong>{proto.encryptionModel}。</p>
+  <p><strong>抗特征检测能力：</strong>{proto.antiDetection}。</p>
+
+  <h2 id="specs">二、核心技术参数速查</h2>
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        <tr><th>名称与全称</th><td>{proto.name} / {proto.fullName}</td></tr>
+        <tr><th>实体分类</th><td>{proto.entityType}</td></tr>
+        <tr><th>维护与流行状态</th><td>{proto.status}</td></tr>
+        <tr><th>性能与资源开销</th><td>{proto.performanceOverhead}</td></tr>
+        <tr><th>典型应用场景</th><td>{proto.typicalUseCase}</td></tr>
+        <tr><th>兼容主流客户端</th><td>{proto.clientSupport.join('、')}</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="pros-cons">三、优势与客观局限</h2>
+  <h3>核心优势</h3>
+  <ul>
+    {proto.pros.map((item) => <li>{item}</li>)}
+  </ul>
+  <h3>局限与注意事项</h3>
+  <ul>
+    {proto.cons.map((item) => <li>{item}</li>)}
+  </ul>
+
+  <h2 id="airport-clients">四、商业机场应用现状与客户端支持</h2>
+  <p>{proto.airportUsage}</p>
+  <p>在日常使用中，如果你已经通过机场获取订阅链接，通常无需手动编写协议参数；只需确保客户端版本支持该协议（例如使用内置 Mihomo 内核的 <a href="/clients/clash-verge/">Clash Verge Rev</a>、<a href="/clients/shadowrocket/">Shadowrocket</a> 或 <a href="/clients/sing-box/">sing-box</a>），并在机场后台选择对应订阅格式即可。</p>
+
+  {DeepContent && (
+    <>
+      <hr />
+      <DeepContent />
+    </>
+  )}
+</ArticleLayout>

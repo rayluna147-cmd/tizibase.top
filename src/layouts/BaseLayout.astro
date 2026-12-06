@@ -1,0 +1,85 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ArticleTools from '../components/ArticleTools.astro';
+import { SITE_CONFIG } from '../data/site';
+import {
+  buildCanonical,
+  buildOrganizationSchema,
+  buildWebsiteSchema,
+  shouldAllowIndexing,
+} from '../utils/seo';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  schemas?: Record<string, unknown>[];
+  ogType?: 'website' | 'article';
+}
+
+const {
+  title = SITE_CONFIG.defaultTitle,
+  description = SITE_CONFIG.defaultDescription,
+  canonicalPath = Astro.url.pathname,
+  noindex = false,
+  schemas = [],
+  ogType = 'website',
+} = Astro.props;
+
+const canonicalUrl = buildCanonical(canonicalPath);
+const allowIndexing = shouldAllowIndexing(noindex);
+const fullTitle = title.includes('TIZI BASE') || title.includes('梯子基地')
+  ? title
+  : `${title}｜TIZI BASE 梯子基地`;
+
+const allSchemas = [
+  buildOrganizationSchema(),
+  buildWebsiteSchema(),
+  ...schemas.filter(Boolean),
+];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="TIZI BASE 梯子基地 RSS" href="/rss.xml" />
+
+    {!allowIndexing ? (
+      <meta name="robots" content="noindex, nofollow" />
+    ) : (
+      <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    )}
+
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="TIZI BASE｜梯子基地" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+
+    {allSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <Header />
+    <main id="main-content" data-pagefind-body>
+      <slot />
+    </main>
+    <Footer />
+    <ArticleTools />
+  </body>
+</html>

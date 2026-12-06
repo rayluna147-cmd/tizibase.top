@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { getAllPublishedEntries } from '../../utils/content';
+import { buildBreadcrumbSchema, buildCollectionPageSchema, buildCanonical } from '../../utils/seo';
+
+const guideEntries = await getCollection('guides', ({ data }) => !data.draft);
+const allEntries = await getAllPublishedEntries();
+
+const breadcrumbs = [
+  { label: '首页', href: '/' },
+  { label: '实用指南中心' },
+];
+---
+
+<BaseLayout
+  title="实用指南与全部深度文章目录｜梯子基地"
+  description="汇总梯子基地全部实用指南、选购手册、线路知识与网络技术深度文章。"
+  schemas={[
+    buildBreadcrumbSchema(breadcrumbs),
+    buildCollectionPageSchema('实用指南中心', '中文网络与机场指南全集', buildCanonical('/guides/')),
+  ]}
+>
+  <div class="container" style="padding-top: var(--space-6); padding-bottom: var(--space-7);">
+    <Breadcrumb items={breadcrumbs} />
+    <span class="eyebrow">GUIDES &amp; ARCHIVE</span>
+    <h1>实用指南与文章全集</h1>
+    <p style="max-width: 740px; color: var(--color-ink-secondary); margin-top: 0.75rem;">
+      共收录 <strong>{allEntries.length}</strong> 篇已发布深度文章（含指南专栏 {guideEntries.length} 篇），覆盖机场选购、线路协议、订阅原理、AI/流媒体与排错。
+    </p>
+
+    <div class="editorial-grid cols-2" style="margin-top: var(--space-5);">
+      {allEntries.map((entry) => (
+        <article class="editorial-cell">
+          <div class="meta-row">
+            <span class="tag">{entry.category}</span>
+            <span>更新：{entry.updatedAt}</span>
+          </div>
+          <h3><a href={entry.href}>{entry.title}</a></h3>
+          <p>{entry.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

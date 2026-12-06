@@ -1,0 +1,62 @@
+{
+  "brandId": "brand-bianyuan",
+  "brandName": "边缘节点",
+  "slug": "bianyuan",
+  "aliases": ["边缘", "EdgeNova"],
+  "description": "综合推荐排名第 5。基础套餐打折前定价 25 元/月 100G 流量，定位偏中端稳健路线而非超低价引流，适合愿意为中档门槛买单、作为备选或差异化线路搭配的用户，优惠码 xk808。",
+  "brandPosition": "综合第 5 · 25元/100G 中档定位与差异化备选",
+  "commercialPriority": 5,
+  "featuredOnHome": true,
+  "couponCode": "xk808",
+  "recommendedPlan": "基础套餐 25元/月（100G）",
+  "reviewSlug": "bianyuan-review",
+  "rankingReason": "起售基础档为 25元/月 100G，相比前四家 15–18元起步或百元内年付小包的门槛偏高，在追求极低试错成本的新手群体中吸引力略弱，因此综合排在第 5 位；更适合注重差异化中档线路、或已有主力后做异构备份的用户。",
+  "plans": [
+    {
+      "planName": "基础套餐",
+      "billingCycle": "monthly",
+      "priceCny": 25,
+      "trafficGb": 100,
+      "deviceLimit": "以官网实时说明为准",
+      "speedLimit": "以官网实时说明为准",
+      "notes": "打折前 25元/月含 100G，可叠加优惠码 xk808；其余高阶档位以官网实时展示为准"
+    }
+  ],
+  "monthlyPrice": 25,
+  "annualPrice": null,
+  "traffic": "100G/月起（基础档）",
+  "trafficCycle": "按月重置",
+  "routes": ["BGP", "IEPL", "中转"],
+  "protocols": ["SS", "Trojan", "V2Ray"],
+  "nodeRegions": ["香港", "台湾", "日本", "新加坡", "美国等主流地区（以订阅实时列表为准）"],
+  "platforms": ["Windows", "Mac", "Android", "iOS", "Linux"],
+  "ipTypes": ["原生IP", "机房IP"],
+  "streamingSupport": ["主流流媒体解锁（以订阅节点实时标注为准）"],
+  "aiCompatibility": ["支持非受限地区 AI 访问（建议选日/新/美节点）"],
+  "performance": {
+    "peakStability": "商业综合推荐第 5；25元起步天然过滤部分极低价拥挤流量，具体表现以本地晚高峰月付实测为准",
+    "latencySummary": "待补充多运营商标准化采样日志",
+    "packetLossSummary": "待补充多运营商标准化采样日志",
+    "lastTestedAt": null,
+    "testEnvironmentNote": "基础套餐价格与优惠码 xk808 已按项目方提供资料核验；其余未提供档位绝不编造"
+  },
+  "affiliateUrl": "https://wep.edgenovaaff.com/#/?code=4wmwcLDL",
+  "officialWebsite": "https://wep.edgenovaaff.com/#/?code=4wmwcLDL",
+  "sourceRecords": [
+    {
+      "sourceType": "official",
+      "label": "官方基础套餐价格与优惠码 xk808",
+      "url": "https://wep.edgenovaaff.com/#/?code=4wmwcLDL",
+      "recordedAt": "2026-12-06",
+      "note": "打折前基础套餐 25元/月 100G，结账可输入优惠码 xk808"
+    }
+  ],
+  "verificationStatus": "partial",
+  "lastUpdated": "2026-12-06",
+  "historicalNotes": [
+    {
+      "date": "2026-12-06",
+      "summary": "正式录入边缘节点基础套餐及优惠码 xk808，确定综合第 5 顺位"
+    }
+  ]
+}
