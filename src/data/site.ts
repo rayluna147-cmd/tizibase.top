@@ -111,7 +111,6 @@ export const FOOTER_LINKS = {
     { label: '编辑原则', href: '/about/editorial-policy/' },
     { label: '评测方法与测速标准', href: '/about/testing-methodology/' },
     { label: '商业推广披露', href: '/about/affiliate-disclosure/' },
-    { label: '联系与纠错', href: '/about/contact/' },
   ],
   topics: [
     { label: '机场推荐总览', href: '/airport/recommend/' },
