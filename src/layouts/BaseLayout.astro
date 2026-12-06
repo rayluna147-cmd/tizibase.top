@@ -18,6 +18,7 @@ interface Props {
   noindex?: boolean;
   schemas?: Record<string, unknown>[];
   ogType?: 'website' | 'article';
+  ogImage?: string;
 }
 
 const {
@@ -27,13 +28,15 @@ const {
   noindex = false,
   schemas = [],
   ogType = 'website',
+  ogImage = SITE_CONFIG.defaultOgImage,
 } = Astro.props;
 
 const canonicalUrl = buildCanonical(canonicalPath);
+const ogImageUrl = ogImage.startsWith('http') ? ogImage : new URL(ogImage, SITE_CONFIG.domain).toString();
 const allowIndexing = shouldAllowIndexing(noindex);
 const fullTitle = title.includes('TIZI BASE') || title.includes('梯子基地')
   ? title
-  : `${title}｜TIZI BASE 梯子基地`;
+  : `${title} - 梯子基地`;
 
 const allSchemas = [
   buildOrganizationSchema(),
@@ -64,11 +67,13 @@ const allSchemas = [
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:site_name" content="TIZI BASE｜梯子基地" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:site_name" content="梯子基地｜TIZI BASE" />
 
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
 
     {allSchemas.map((schema) => (
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />

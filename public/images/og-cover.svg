@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none" role="img" aria-label="机场推荐｜2026稳定机场、性价比机场与选择指南 - 梯子基地">
+  <rect width="1200" height="630" fill="#F7F7F5"/>
+  <rect x="48" y="48" width="1104" height="534" stroke="#DEDED8" stroke-width="2"/>
+  <line x1="96" y1="160" x2="1104" y2="160" stroke="#DEDED8" stroke-width="1.5"/>
+  <line x1="96" y1="490" x2="1104" y2="490" stroke="#DEDED8" stroke-width="1.5"/>
+  <rect x="96" y="92" width="44" height="44" stroke="#242522" stroke-width="2"/>
+  <path d="M104 104H119V107H113V124H110V107H104V104Z" fill="#242522"/>
+  <path d="M121 104H128C130.8 104 132.5 105.4 132.5 107.6C132.5 109.1 131.6 110.2 130.1 110.8C132 111.4 133.1 112.8 133.1 114.8C133.1 117.3 131.2 119 128 119H121V104ZM123.8 109.9H127.4C128.8 109.9 129.6 109.2 129.6 108C129.6 106.8 128.8 106.2 127.4 106.2H123.8V109.9ZM123.8 116.7H127.7C129.2 116.7 130 116 130 114.6C130 113.3 129.2 112.5 127.7 112.5H123.8V116.7Z" fill="#242522"/>
+  <rect x="121" y="121.5" width="12" height="2.2" fill="#8B7866"/>
+  <text x="158" y="114" fill="#242522" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" font-weight="700" letter-spacing="3">TIZI BASE</text>
+  <text x="158" y="136" fill="#8B7866" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" letter-spacing="2">梯子基地 · tizibase.top</text>
+  <text x="96" y="248" fill="#8B7866" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" letter-spacing="2.5">2026 NETWORK KNOWLEDGE &amp; AIRPORT GUIDE</text>
+  <text x="96" y="324" fill="#242522" font-family="'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', serif" font-size="52" font-weight="700">机场推荐：2026稳定机场、</text>
+  <text x="96" y="396" fill="#242522" font-family="'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', serif" font-size="52" font-weight="700">性价比机场与选择指南</text>
+  <text x="96" y="454" fill="#4D4E49" font-family="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22">品牌评测 · 套餐对比 · 中转/BGP/IEPL线路 · Clash / 小火箭全平台客户端</text>
+  <text x="96" y="538" fill="#6E7069" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">https://tizibase.top</text>
+</svg>

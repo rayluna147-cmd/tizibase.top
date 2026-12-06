@@ -11,9 +11,10 @@ export const SITE_CONFIG = {
   tagline: 'Network Knowledge & Airport Guide',
   domain: 'https://tizibase.top',
   locale: 'zh-CN',
-  defaultTitle: 'TIZI BASE｜梯子基地 — 机场推荐、线路协议与网络技术指南',
+  defaultTitle: '机场推荐｜2026稳定机场、性价比机场与选择指南 - 梯子基地',
   defaultDescription:
-    '梯子基地（TIZI BASE）是专注中文用户的网络知识与机场指南出版物，系统整理机场推荐、品牌档案、中转/BGP/IPLC/IEPL线路技术、IP类型、代理协议、Clash/小火箭等全平台客户端教程与故障排查。',
+    '2026机场推荐指南，整理梯子基地 6 家机场品牌评测、套餐价格、中转/BGP/IEPL/IPLC线路类型、流量规则与客户端兼容信息，涵盖 Clash、小火箭、Windows、Mac、Android 及 Linux 客户端，帮助用户了解稳定机场与性价比机场的选择标准与使用场景。',
+  defaultOgImage: '/images/og-cover.svg',
   featuredBrandLimit: 6,
   editorialEmail: 'editorial@tizibase.top',
   lastUpdated: '2026-12-05',

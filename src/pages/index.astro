@@ -54,7 +54,7 @@ const homeSchema = buildItemListSchema(
 ---
 
 <BaseLayout
-  title="TIZI BASE｜梯子基地 — 机场推荐与网络技术指南"
+  title="机场推荐｜2026稳定机场、性价比机场与选择指南 - 梯子基地"
   description={SITE_CONFIG.defaultDescription}
   schemas={[homeSchema]}
 >
@@ -62,10 +62,10 @@ const homeSchema = buildItemListSchema(
   <section class="hero-section">
     <div class="container hero-grid">
       <div class="hero-primary hero-animate">
-        <span class="eyebrow">TIZI BASE · NETWORK KNOWLEDGE &amp; AIRPORT GUIDE</span>
-        <h1 class="hero-title">机场推荐与网络技术指南。</h1>
+        <span class="eyebrow">TIZI BASE｜梯子基地 · 2026 机场推荐指南</span>
+        <h1 class="hero-title">机场推荐：2026稳定机场、性价比机场与选择指南</h1>
         <p class="hero-subtitle">
-          从机场品牌、线路类型到 Clash、小火箭和各平台客户端，整理实用的网络知识与选购参考。
+          整理 2026 机场推荐指南、稳定机场选择、性价比机场对比、机场品牌评测与套餐价格，涵盖中转/BGP/IEPL/IPLC 线路类型分析，以及 Clash、小火箭、Windows、Mac、Android 与 Linux 客户端兼容知识。
         </p>
 
         <div class="hero-actions">
@@ -123,8 +123,8 @@ const homeSchema = buildItemListSchema(
       <div class="section-head">
         <div>
           <span class="eyebrow">01 · AIRPORT GUIDE</span>
-          <h2>机场推荐与选购专题</h2>
-          <p>面向不同预算、运营商与使用场景的系统化参考，帮助建立理性判断框架，而非盲从营销榜单。</p>
+          <h2>2026机场推荐与品牌选择指南</h2>
+          <p>面向不同预算、运营商与使用场景的稳定机场与性价比机场选购参考，结合真实套餐与避坑标准，拒绝盲从营销榜单。</p>
         </div>
         <a href="/airport/" class="section-more">进入机场推荐频道 →</a>
       </div>
@@ -147,9 +147,9 @@ const homeSchema = buildItemListSchema(
       <div class="section-head">
         <div>
           <span class="eyebrow">02 · BRAND REGISTRY</span>
-          <h2>机场品牌档案库</h2>
+          <h2>机场套餐价格与流量怎么比较？</h2>
           <p>
-            动态读取 <code>src/data/brands/records/</code> 品牌数据库（当前收录 <strong>{brandStats.total}</strong> 家合作品牌，支持无限扩展）。
+            动态读取 <code>src/data/brands/records/</code> 机场品牌评测与套餐数据库（当前收录 <strong>{brandStats.total}</strong> 家合作品牌，支持无限扩展）。
             以下按综合性价比、套餐门槛与适用面从第 1 至第 6 顺位排列，所有官方标价均为折前价，可搭配对应优惠码使用。
           </p>
         </div>
@@ -231,8 +231,8 @@ const homeSchema = buildItemListSchema(
       <div class="section-head">
         <div>
           <span class="eyebrow">03 · ROUTES &amp; IP ARCHITECTURE</span>
-          <h2>线路技术与 IP 类型专题</h2>
-          <p>决定代理体验的核心不是宣传词，而是物理传输路径（中转/BGP/直连/IPLC/IEPL）与落地 IP 归属属性。</p>
+          <h2>不同机场线路有什么区别？</h2>
+          <p>决定稳定机场晚高峰体验的核心不是宣传词，而是物理传输路径（中转/BGP/直连/IPLC/IEPL 线路类型分析）与落地 IP 归属属性。</p>
         </div>
         <a href="/routes/" class="section-more">全部线路与 IP 索引 →</a>
       </div>
@@ -277,8 +277,8 @@ const homeSchema = buildItemListSchema(
       <div class="section-head">
         <div>
           <span class="eyebrow">04 · CLIENT ENCYCLOPEDIA</span>
-          <h2>代理客户端实体百科</h2>
-          <p>核验官方仓库与维护状态，严格区分内核（Mihomo / sing-box）与图形前端（Clash Verge Rev / Shadowrocket / v2rayN），明确标注已停更软件。</p>
+          <h2>Clash、小火箭与各平台客户端指南</h2>
+          <p>核验官方仓库与维护状态的客户端兼容知识库，严格区分内核（Mihomo / sing-box）与图形前端（Clash Verge Rev / Shadowrocket / v2rayN），明确标注已停更软件。</p>
         </div>
         <a href="/clients/" class="section-more">进入客户端百科库 →</a>
       </div>
@@ -400,8 +400,8 @@ const homeSchema = buildItemListSchema(
       <div class="section-head">
         <div>
           <span class="eyebrow">07 · REVIEWS &amp; METHODOLOGY</span>
-          <h2>深度评测与透明方法论</h2>
-          <p>拒绝伪造测速截图与虚构体验。所有评测先公开测试口径、数据来源与商业披露边界。</p>
+          <h2>如何判断机场的稳定性与性价比评测标准？</h2>
+          <p>拒绝伪造测速截图与虚构体验。围绕晚高峰稳定性、性价比机场成本带、品牌评测方法与商业披露边界建立公开标准。</p>
         </div>
         <a href="/reviews/" class="section-more">进入评测专栏 →</a>
       </div>
@@ -423,8 +423,8 @@ const homeSchema = buildItemListSchema(
       <div class="section-head">
         <div>
           <span class="eyebrow">08 · KNOWLEDGE BASE</span>
-          <h2>网络知识与故障诊断</h2>
-          <p>覆盖新手入门、订阅原理、流量倍率、延迟丢包、DNS、TUN 模式、AI 应用、流媒体解锁与连接排错。</p>
+          <h2>机场推荐常见问题与网络知识</h2>
+          <p>覆盖新手入门 FAQ、订阅兼容、流量倍率、延迟丢包、DNS、TUN 模式、AI 应用、流媒体解锁与连接排错。</p>
         </div>
         <a href="/knowledge/" class="section-more">全部网络知识 →</a>
       </div>
