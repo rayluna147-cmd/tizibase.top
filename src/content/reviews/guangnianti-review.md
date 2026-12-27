@@ -36,7 +36,7 @@ relatedLinks:
     href: "/clients/clash-verge/"
 references:
   - title: "光年梯官方注册入口（含站内推荐参数）"
-    url: "https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY"
+    url: "https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu"
     note: "本文所列套餐价格均为整理时的官网未折前原价，实时库存、流量配额与优惠码 GNT80 折扣力度请以官网结账页为准。"
   - title: "梯子基地机场横向对比工具"
     url: "/airport/compare/"
@@ -56,7 +56,7 @@ references:
 在展开算账之前，先把最关键的入口和基础信息放在前面，方便你核对，省得去搜索引擎里搜到仿冒钓鱼站：
 
 - **榜单顺位**：第 1 名（综合推荐度与新手友好度首选）
-- **官方直达入口**：[点击前往光年梯官网](https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY)
+- **官方直达入口**：[点击前往光年梯官网](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)
 - **专属优惠码**：`GNT80`（结账页手动填入验证，具体折扣力度以官网结账页实时显示为准）
 - **首推档位**：限时年付小包（89 元/年，每月 50G）与基础套餐（18 元/月，120G）
 - **核心优势**：年付小包入门门槛极低；月付各档位每 100G 折算价几乎拉平，不会出现“低价档故意恶心人、逼你加钱买高档”的定价套路
@@ -160,7 +160,7 @@ references:
 
 ### 1. 注册与使用优惠码 `GNT80`
 
-1. 通过官方推荐入口进入光年梯官网：[https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY](https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY)。
+1. 通过官方推荐入口进入光年梯官网：[https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)。
 2. 用常用邮箱注册账号（建议用 Outlook、Gmail 或常用国内邮箱，方便以后万一忘密码能收到重置邮件）。
 3. 登录后点左侧菜单的 **购买订阅 / 商店**，选中你决定好的套餐（例如“限时年付小包”或“基础套餐”）。
 4. 进入订单结算页面后，找到 **优惠券 / 优惠码** 输入框，输入 `GNT80`，点击 **验证**。

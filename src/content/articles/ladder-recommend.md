@@ -136,7 +136,7 @@ references:
 
 | 顺位 | 品牌名称 | 官方优惠码 | 新手最值得看的档位（打折前标价） | 全系覆盖范围 | 官网与测评 |
 | --- | --- | --- | --- | --- | --- |
-| **第 1** | **光年梯** | `GNT80` | **首推：限时年付小包 89元/年（每月50G）**<br>月付基础 18元/月 120G | 89元/年；月付 18–130元 | [光年梯官网](https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY) · [深度测评](/reviews/guangnianti-review/) |
+| **第 1** | **光年梯** | `GNT80` | **首推：限时年付小包 89元/年（每月50G）**<br>月付基础 18元/月 120G | 89元/年；月付 18–130元 | [光年梯官网](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) · [深度测评](/reviews/guangnianti-review/) |
 | **第 2** | **极连云** | `JLY888` | **首推：限时年付套餐 96元/年（每月60G）**<br>独具：不限时 399元 600G（用完为止） | 96元/年；月付 18–122元；399元不限时 | [极连云官网](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW) · [深度测评](/reviews/jilianyun-review/) |
 | **第 3** | **快狸** | `kl888` | **月付起步：基础 15元/月 50G**<br>主力甜点：灵狸 35元/月 250G | 月付五档 15–180元（50G–1T） | [快狸官网](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY) · [深度测评](/reviews/kuaili-review/) |
 | **第 4** | **速界** | `sujie888` | **月付起步：基础 15元/月 50G**<br>中档主力：极速版 25元/月 130G | 月付五档 15–200元（50G–1T） | [速界官网](https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w) · [深度测评](/reviews/sujie-review/) |
@@ -145,7 +145,7 @@ references:
 
 ### 为什么这么排？每家适合什么样的新手？
 
-1. **第 1 名：光年梯（优惠码 `GNT80`）** —— [官网直达](https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY) ｜ [5000 字测评](/reviews/guangnianti-review/)
+1. **第 1 名：光年梯（优惠码 `GNT80`）** —— [官网直达](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) ｜ [5000 字测评](/reviews/guangnianti-review/)
    - **打折前全系标价**：**首推 限时年付小包 89元/年（每月50G）**；基础 18元120G；晋级版 34元220G；专业版 68元450G；至尊版 130元/月。
    - **为什么排第 1**：对刚从传统 VPN 转过来的新手，最容易接受的就是“花不到海外 VPN 一个月的钱，安稳用一整年”。光年梯 89 元/年每月 50G 折合每月才 **7.42 元**；即便只想先按月试水，18 元基础档直接给到 **120G**（六家里 20 元以内流量最足），叠完 `GNT80` 几乎零门槛。
 

@@ -105,7 +105,7 @@ YouTube 和 Netflix 都在全球部署了就近缓存服务器（比如香港节
 
 | 排名与品牌 | 专属优惠码 | 适合流媒体观影的重点档位（折前原价） | 直达与测评 |
 | --- | --- | --- | --- |
-| **第 1 名 · 光年梯** | `GNT80` | 轻度选首推 **89元/年（月50G）**；日常 1080P/4K 选 **18元 120G**、**34元 220G**、**68元 450G** | <a href="https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY" target="_blank" rel="sponsored noopener noreferrer">官网</a> · [测评](/reviews/guangnianti-review/) |
+| **第 1 名 · 光年梯** | `GNT80` | 轻度选首推 **89元/年（月50G）**；日常 1080P/4K 选 **18元 120G**、**34元 220G**、**68元 450G** | <a href="https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="sponsored noopener noreferrer">官网</a> · [测评](/reviews/guangnianti-review/) |
 | **第 2 名 · 极连云** | `JLY888` | 轻度选首推 **96元/年（月60G）**；重度 4K 追剧强看 **60元 500G**（每 100G 仅 12 元）或 **122元 1T**，另备 **399元 600G 不限时** | <a href="https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW" target="_blank" rel="sponsored noopener noreferrer">官网</a> · [测评](/reviews/jilianyun-review/) |
 | **第 3 名 · 快狸** | `kl888` | 预算 35 元档首选 **灵狸 35元/月 250G**，轻度试水可先用 **15元 50G** 或 **22元 100G** | <a href="https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY" target="_blank" rel="sponsored noopener noreferrer">官网</a> · [测评](/reviews/kuaili-review/) |
 | **第 4 名 · 速界** | `sujie888` | 日常看剧看 **极速版 25元 130G** 或 **超速版 50元 260G**，入门 **15元 50G** 试水 | <a href="https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w" target="_blank" rel="sponsored noopener noreferrer">官网</a> · [测评](/reviews/sujie-review/) |

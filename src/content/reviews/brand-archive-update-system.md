@@ -49,7 +49,7 @@ relatedLinks:
 
 | 顺位 | JSON 档案文件 | 品牌与直达链接 | 优惠码 | 核心入库套餐（打折前原价） | 当前核验状态 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **1** | `guangnianti.json` | [光年梯](https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY) | `GNT80` | 首推 89元/年(月50G)；基础 18元/120G；晋级 34元/220G；专业 68元/450G；至尊 130元/月 | `partial`（官方价格与优惠码已核） |
+| **1** | `guangnianti.json` | [光年梯](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) | `GNT80` | 首推 89元/年(月50G)；基础 18元/120G；晋级 34元/220G；专业 68元/450G；至尊 130元/月 | `partial`（官方价格与优惠码已核） |
 | **2** | `jilianyun.json` | [极连云](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW) | `JLY888` | 首推 96元/年(月60G)；基础 18元/100G；进阶 32元/200G；旗舰 60元/500G；尊享 122元/1T；不限时 399元/600G | `partial`（官方价格与优惠码已核） |
 | **3** | `kuaili.json` | [快狸](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY) | `kl888` | 基础 15元/50G；小狸 22元/100G；灵狸 35元/250G；夜狸 95元/500G；天狸 180元/1T | `partial`（官方价格与优惠码已核） |
 | **4** | `sujie.json` | [速界](https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w) | `sujie888` | 基础 15元/50G；极速 25元/130G；超速 50元/260G；光速 99元/550G；跃迁 200元/1T | `partial`（官方价格与优惠码已核） |

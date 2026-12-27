@@ -394,7 +394,7 @@ curl -x http://127.0.0.1:7897 -s https://ipinfo.io/json
 
 | 排序 | 品牌 | 专属优惠码 | 低门槛入门首推（折前官方价） | 其他常规梯度（折前官方价） | 官网与评测 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **#1** | **光年梯** | `GNT80` | **89元/年（月50G，折合 7.4 元/月）** | 月付 18元120G / 34元220G / 68元450G / 130元/月 | [前往光年梯](https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY) · [评测](/reviews/guangnianti-review/) |
+| **#1** | **光年梯** | `GNT80` | **89元/年（月50G，折合 7.4 元/月）** | 月付 18元120G / 34元220G / 68元450G / 130元/月 | [前往光年梯](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) · [评测](/reviews/guangnianti-review/) |
 | **#2** | **极连云** | `JLY888` | **96元/年（月60G，折合 8 元/月）** | 月付 18元100G / 32元200G / 60元500G / 122元1T；不限时 399元600G | [前往极连云](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW) · [评测](/reviews/jilianyun-review/) |
 | **#3** | **快狸** | `kl888` | **15元50G（月付小包）** | 小狸 22元100G / 灵狸 35元250G / 夜狸 95元500G / 天狸 180元1T | [前往快狸](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY) · [评测](/reviews/kuaili-review/) |
 | **#4** | **速界** | `sujie888` | **15元50G（月付小包）** | 极速 25元130G / 超速 50元260G / 光速 99元550G / 跃迁 200元1T | [前往速界](https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w) · [评测](/reviews/sujie-review/) |

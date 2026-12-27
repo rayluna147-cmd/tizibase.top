@@ -124,7 +124,7 @@ prepend-rules:
 
 客户端分流配得再顺手，底层节点如果晚高峰老丢包或者没有干净的日/新/美节点，体验还是会打折扣。结合梯子基地当前收录的 **6 家合作品牌（按综合性价比与门槛从第 1 到第 6 顺位排列，以下价格均为折前官方标价，结账记得填优惠码）**，如果你平时主要跑上述“日常 + AI + 流媒体”分流方案，可以按自己的月流量对号入座：
 
-1. **第 1 名 · 光年梯**（<a href="https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY" target="_blank" rel="sponsored noopener noreferrer">官网入口</a>｜优惠码：`GNT80`｜[5千字测评](/reviews/guangnianti-review/)）  
+1. **第 1 名 · 光年梯**（<a href="https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="sponsored noopener noreferrer">官网入口</a>｜优惠码：`GNT80`｜[5千字测评](/reviews/guangnianti-review/)）  
    如果平时主要是网页检索 + 写代码 + 刷 ChatGPT/Claude，每月 50G 够用，直接看它家首推的 **89 元/年限时年付小包（每月 50G，折合约 7.4 元/月）**；如果需要月付且流量要充裕，**18 元/月 120G** 的基础档在六家里起步流量给得最足，进阶还有 34 元 220G、68 元 450G 可选。
 2. **第 2 名 · 极连云**（<a href="https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW" target="_blank" rel="sponsored noopener noreferrer">官网入口</a>｜优惠码：`JLY888`｜[5千字测评](/reviews/jilianyun-review/)）  
    套餐形态最全的一家：首推 **96 元/年限时年付套餐（每月 60G，折合 8 元/月）**；月付从 18 元 100G、32 元 200G 一路覆盖到 60 元 500G、122 元 1T；而且它家有 **399 元 600G 不限时流量包（用完为止）**，非常适合拿来和主力机场配合做双订阅容灾备用。
